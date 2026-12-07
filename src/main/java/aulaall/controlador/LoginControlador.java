@@ -199,6 +199,10 @@ public class LoginControlador {
                 error.setVisible(true);
                 ev.consume();
             }
+            // El mensaje de error agrega una línea: se ajusta la ventana para que los botones no queden cortados.
+            if (ev.isConsumed()) {
+                dialogo.getDialogPane().getScene().getWindow().sizeToScene();
+            }
         });
 
         dialogo.showAndWait().ifPresent(respuesta -> {
