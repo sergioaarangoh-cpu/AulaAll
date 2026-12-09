@@ -1,0 +1,1308 @@
+Index: pom.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\r\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd\">\r\n    <modelVersion>4.0.0</modelVersion>\r\n\r\n    <groupId>org.example</groupId>\r\n    <artifactId>AulaAll</artifactId>\r\n    <version>1.0-SNAPSHOT</version>\r\n\r\n    <properties>\r\n        <maven.compiler.source>17</maven.compiler.source>\r\n        <maven.compiler.target>17</maven.compiler.target>\r\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\r\n    </properties>\r\n    <dependencies>\r\n        <dependency>\r\n            <groupId>com.mysql</groupId>\r\n            <artifactId>mysql-connector-j</artifactId>\r\n            <version>8.4.0</version>\r\n        </dependency>\r\n        <dependency>\r\n            <groupId>org.mindrot</groupId>\r\n            <artifactId>jbcrypt</artifactId>\r\n            <version>0.4</version>\r\n        </dependency>\r\n    </dependencies>\r\n</project>\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/pom.xml b/pom.xml
+--- a/pom.xml	(revision e3ca48e2927500b6324216294e251bce273fd301)
++++ b/pom.xml	(date 1796662629592)
+@@ -12,17 +12,62 @@
+         <maven.compiler.source>17</maven.compiler.source>
+         <maven.compiler.target>17</maven.compiler.target>
+         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
++        <javafx.version>21.0.5</javafx.version>
++        <junit.version>5.10.2</junit.version>
+     </properties>
++
+     <dependencies>
++        <!-- Interfaz gráfica -->
++        <dependency>
++            <groupId>org.openjfx</groupId>
++            <artifactId>javafx-controls</artifactId>
++            <version>${javafx.version}</version>
++        </dependency>
++        <dependency>
++            <groupId>org.openjfx</groupId>
++            <artifactId>javafx-fxml</artifactId>
++            <version>${javafx.version}</version>
++        </dependency>
++
++        <!-- Base de datos -->
+         <dependency>
+             <groupId>com.mysql</groupId>
+             <artifactId>mysql-connector-j</artifactId>
+             <version>8.4.0</version>
+         </dependency>
++
++        <!-- Cifrado de contraseñas (RNF-02) -->
+         <dependency>
+             <groupId>org.mindrot</groupId>
+             <artifactId>jbcrypt</artifactId>
+             <version>0.4</version>
+         </dependency>
++
++        <!-- Pruebas -->
++        <dependency>
++            <groupId>org.junit.jupiter</groupId>
++            <artifactId>junit-jupiter</artifactId>
++            <version>${junit.version}</version>
++            <scope>test</scope>
++        </dependency>
+     </dependencies>
++
++    <build>
++        <plugins>
++            <plugin>
++                <groupId>org.apache.maven.plugins</groupId>
++                <artifactId>maven-surefire-plugin</artifactId>
++                <version>3.2.5</version>
++            </plugin>
++            <!-- Permite ejecutar con: mvn javafx:run -->
++            <plugin>
++                <groupId>org.openjfx</groupId>
++                <artifactId>javafx-maven-plugin</artifactId>
++                <version>0.0.8</version>
++                <configuration>
++                    <mainClass>aulaall.Main</mainClass>
++                </configuration>
++            </plugin>
++        </plugins>
++    </build>
+ </project>
+Index: src/main/java/aulaall/vista/VentanaLogin.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package aulaall.vista;\r\n\r\npublic class VentanaLogin {\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/aulaall/vista/VentanaLogin.java b/src/main/java/aulaall/vista/VentanaLogin.java
+--- a/src/main/java/aulaall/vista/VentanaLogin.java	(revision e3ca48e2927500b6324216294e251bce273fd301)
++++ b/src/main/java/aulaall/vista/VentanaLogin.java	(date 1796663270861)
+@@ -1,4 +1,40 @@
+ package aulaall.vista;
+ 
++import javafx.fxml.FXMLLoader;
++import javafx.scene.Parent;
++import javafx.scene.control.Label;
++import javafx.scene.layout.StackPane;
++
++import java.io.IOException;
++import java.net.URL;
++
++/**
++ * Pantalla de inicio de sesión (RF-01). La interfaz está en {@code templates/login-view.fxml}
++ * y su lógica en {@link aulaall.controlador.LoginControlador}.
++ */
+ public class VentanaLogin {
++
++    private static final String FXML = "/templates/login-view.fxml";
++
++    /**
++     * Carga la pantalla desde el FXML.
++     *
++     * @return raíz de la pantalla
++     */
++    public Parent construir() {
++        URL recurso = VentanaLogin.class.getResource(FXML);
++        try {
++            if (recurso == null) {
++                throw new IOException("No se encontró " + FXML);
++            }
++            return FXMLLoader.load(recurso);
++        } catch (IOException e) {
++            e.printStackTrace();
++            Label error = new Label("No se pudo cargar la pantalla de inicio de sesión: " + e.getMessage());
++            error.getStyleClass().add("mensaje-error");
++            StackPane raiz = new StackPane(error);
++            raiz.getStyleClass().add("raiz");
++            return raiz;
++        }
++    }
+ }
+Index: src/main/java/aulaall/vista/VentanaDocente.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package aulaall.vista;\r\n\r\npublic class VentanaDocente {\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/aulaall/vista/VentanaDocente.java b/src/main/java/aulaall/vista/VentanaDocente.java
+--- a/src/main/java/aulaall/vista/VentanaDocente.java	(revision e3ca48e2927500b6324216294e251bce273fd301)
++++ b/src/main/java/aulaall/vista/VentanaDocente.java	(date 1796663432723)
+@@ -1,4 +1,195 @@
+ package aulaall.vista;
+ 
++import aulaall.AulaAllApp;
++import aulaall.controlador.DocenteControlador;
++import aulaall.modelo.entidades.Material;
++import aulaall.util.SesionActual;
++import javafx.beans.property.ReadOnlyObjectWrapper;
++import javafx.beans.property.ReadOnlyStringWrapper;
++import javafx.collections.FXCollections;
++import javafx.geometry.Insets;
++import javafx.geometry.Pos;
++import javafx.scene.Parent;
++import javafx.scene.control.Button;
++import javafx.scene.control.CheckBox;
++import javafx.scene.control.Label;
++import javafx.scene.control.TableCell;
++import javafx.scene.control.TableColumn;
++import javafx.scene.control.TableView;
++import javafx.scene.layout.BorderPane;
++import javafx.scene.layout.HBox;
++import javafx.scene.layout.Priority;
++import javafx.scene.layout.VBox;
++
++import java.sql.SQLException;
++import java.util.List;
++
++/**
++ * Pantalla principal del docente ("Mis materiales"): lista su material con las acciones
++ * de editar (RF-13) y eliminar (RF-14), y el botón para subir material nuevo (RF-11).
++ * <p>
++ * Con la casilla "Ver material de otros docentes" se muestra todo el catálogo; si intenta
++ * editar o eliminar un material ajeno, el sistema no lo permite.
++ */
+ public class VentanaDocente {
++
++    private final DocenteControlador controlador = new DocenteControlador();
++
++    private TableView<Material> tabla;
++    private TableColumn<Material, String> columnaAutor;
++    private Label contador;
++    private CheckBox verTodos;
++
++    /**
++     * Construye la pantalla.
++     *
++     * @return raíz de la pantalla
++     */
++    public Parent construir() {
++        Button subir = Componentes.boton("Subir material", Componentes.ICONO_SUBIR, "boton-primario");
++        subir.setOnAction(e -> AulaAllApp.mostrarFormularioMaterial(null));
++
++        HBox encabezado = new HBox(Componentes.logo(), Componentes.espaciador(), subir, Componentes.botonCerrarSesion());
++        encabezado.getStyleClass().add("encabezado");
++
++        Label titulo = new Label("Mis materiales");
++        titulo.getStyleClass().add("titulo-pagina");
++        contador = new Label();
++        contador.getStyleClass().add("texto-meta");
++        HBox filaTitulo = new HBox(titulo, Componentes.espaciador(), contador);
++        filaTitulo.setAlignment(Pos.CENTER_LEFT);
++
++        String nombre = SesionActual.haySesion() ? SesionActual.getUsuario().getNombre() : "";
++        Label subtitulo = new Label("Hola, " + nombre + ". Gestiona el material breve que compartes con tus estudiantes.");
++        subtitulo.getStyleClass().add("subtitulo");
++
++        verTodos = new CheckBox("Ver material de otros docentes");
++        verTodos.setOnAction(e -> refrescar());
++
++        tabla = construirTabla();
++        VBox.setVgrow(tabla, Priority.ALWAYS);
++
++        VBox contenido = new VBox(8, filaTitulo, subtitulo, verTodos, tabla);
++        VBox.setMargin(verTodos, new Insets(6, 0, 6, 0));
++        contenido.setPadding(new Insets(28, 32, 12, 32));
++
++        BorderPane raiz = new BorderPane(contenido);
++        raiz.setTop(encabezado);
++        raiz.setBottom(Componentes.pie("Espacio docente"));
++        raiz.getStyleClass().add("raiz");
++
++        refrescar();
++        return raiz;
++    }
++
++    private TableView<Material> construirTabla() {
++        TableView<Material> t = new TableView<>();
++        t.getStyleClass().add("tabla");
++        t.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
++        t.setPlaceholder(Componentes.mensajeVacio("Aún no has subido material. Usa \"Subir material\" para empezar."));
++
++        TableColumn<Material, String> colTitulo = new TableColumn<>("Título del material");
++        colTitulo.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getTitulo()));
++        colTitulo.setPrefWidth(330);
++        colTitulo.setStyle("-fx-font-weight: bold;");
++
++        TableColumn<Material, String> colArea = new TableColumn<>("Área");
++        colArea.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getNombreArea()));
++        colArea.setPrefWidth(180);
++
++        TableColumn<Material, String> colTiempo = new TableColumn<>("Lectura");
++        colTiempo.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getTiempoLecturaMin() + " min"));
++        colTiempo.setPrefWidth(90);
++
++        columnaAutor = new TableColumn<>("Autor");
++        columnaAutor.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getNombreDocente()));
++        columnaAutor.setPrefWidth(170);
++
++        TableColumn<Material, Material> colAcciones = new TableColumn<>("Acciones");
++        colAcciones.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue()));
++        colAcciones.setPrefWidth(250);
++        colAcciones.setSortable(false);
++        colAcciones.setCellFactory(col -> new TableCell<>() {
++            private final Button editar = Componentes.boton("Editar", Componentes.ICONO_EDITAR, "boton-secundario");
++            private final Button eliminar = Componentes.boton("Eliminar", Componentes.ICONO_BORRAR, "boton-secundario");
++            private final HBox caja = new HBox(10, editar, eliminar);
++
++            {
++                caja.setAlignment(Pos.CENTER_LEFT);
++                editar.setOnAction(e -> editarMaterial(getItem()));
++                eliminar.setOnAction(e -> eliminarMaterial(getItem()));
++            }
++
++            @Override
++            protected void updateItem(Material material, boolean vacio) {
++                super.updateItem(material, vacio);
++                setGraphic(vacio || material == null ? null : caja);
++            }
++        });
++
++        t.getColumns().addAll(List.of(colTitulo, colArea, colTiempo, columnaAutor, colAcciones));
++        return t;
++    }
++
++    private void refrescar() {
++        boolean todos = verTodos.isSelected();
++        columnaAutor.setVisible(todos);
++        try {
++            List<Material> propios = controlador.listarMisMateriales();
++            contador.setText(propios.size() + (propios.size() == 1 ? " material subido" : " materiales subidos"));
++            tabla.setItems(FXCollections.observableArrayList(todos ? controlador.listarTodos() : propios));
++        } catch (SQLException e) {
++            tabla.setItems(FXCollections.observableArrayList());
++            Componentes.mostrarError("Error", "No se pudo cargar el material. Revisa la conexión con la base de datos.");
++        }
++    }
++
++    /** RF-13: sólo se puede editar el material propio. */
++    private void editarMaterial(Material material) {
++        if (material == null) {
++            return;
++        }
++        if (!controlador.puedeModificar(material)) {
++            Componentes.mostrarAviso("Acción no permitida", DocenteControlador.MSG_SOLO_PROPIOS);
++            return;
++        }
++        AulaAllApp.mostrarFormularioMaterial(material);
++    }
++
++    /** RF-14: confirma antes de eliminar; con "No" el material queda igual. */
++    private void eliminarMaterial(Material material) {
++        if (material == null) {
++            return;
++        }
++        if (!controlador.puedeModificar(material)) {
++            Componentes.mostrarAviso("Acción no permitida", DocenteControlador.MSG_SOLO_PROPIOS);
++            return;
++        }
++        Label nombre = new Label(material.getTitulo());
++        nombre.setStyle("-fx-font-weight: bold; -fx-font-size: 16px;");
++        Label area = new Label(material.getNombreArea());
++        area.getStyleClass().add("texto-meta");
++        VBox caja = new VBox(4, nombre, area);
++        caja.getStyleClass().add("caja-material-dialogo");
++        Label advertencia = new Label("Desaparecerá del catálogo para todos los estudiantes. Esta acción no se puede deshacer.");
++        advertencia.setWrapText(true);
++        VBox contenido = new VBox(14, caja, advertencia);
++        contenido.setPrefWidth(420);
++
++        boolean confirmado = Componentes.confirmar("¿Seguro que quieres eliminar este material?", contenido,
++                "Sí, eliminar", "No, cancelar");
++        if (!confirmado) {
++            return;
++        }
++        try {
++            if (controlador.eliminar(material)) {
++                refrescar();
++            } else {
++                Componentes.mostrarAviso("No se eliminó", "El material ya no existe o no es de tu autoría.");
++                refrescar();
++            }
++        } catch (SQLException e) {
++            Componentes.mostrarError("Error", "No se pudo eliminar el material. Intenta de nuevo.");
++        }
++    }
+ }
+Index: src/main/java/aulaall/vista/VentanaCatalogo.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package aulaall.vista;\r\n\r\npublic class VentanaCatalogo {\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/aulaall/vista/VentanaCatalogo.java b/src/main/java/aulaall/vista/VentanaCatalogo.java
+--- a/src/main/java/aulaall/vista/VentanaCatalogo.java	(revision e3ca48e2927500b6324216294e251bce273fd301)
++++ b/src/main/java/aulaall/vista/VentanaCatalogo.java	(date 1796663756852)
+@@ -1,4 +1,197 @@
+ package aulaall.vista;
+ 
++import aulaall.AulaAllApp;
++import aulaall.controlador.CatalogoControlador;
++import aulaall.controlador.FavoritosControlador;
++import aulaall.modelo.entidades.Area;
++import aulaall.modelo.entidades.Material;
++import javafx.geometry.Insets;
++import javafx.geometry.Pos;
++import javafx.scene.Parent;
++import javafx.scene.control.Button;
++import javafx.scene.control.Label;
++import javafx.scene.control.ScrollPane;
++import javafx.scene.control.ToggleButton;
++import javafx.scene.control.ToggleGroup;
++import javafx.scene.layout.BorderPane;
++import javafx.scene.layout.FlowPane;
++import javafx.scene.layout.HBox;
++import javafx.scene.layout.VBox;
++
++import java.sql.SQLException;
++import java.util.HashSet;
++import java.util.List;
++import java.util.Set;
++
++/**
++ * Pantalla principal del estudiante: catálogo de material (RF-03), filtro por área (RF-02),
++ * búsqueda (RF-04) y botón de favoritos (RF-08). Desde aquí cualquier material está a un clic
++ * de abrirse en modo lectura (RNF-03).
++ */
+ public class VentanaCatalogo {
++
++    private final CatalogoControlador controlador = new CatalogoControlador();
++    private final FavoritosControlador favoritos = new FavoritosControlador();
++
++    private final String busquedaInicial;
++    private String busqueda;
++    private Area areaSeleccionada;
++    private Set<Integer> idsFavoritos = new HashSet<>();
++
++    private FlowPane tarjetas;
++    private Label mensajeVacio;
++
++    /**
++     * @param busquedaInicial texto de búsqueda con el que abre (puede ser vacío)
++     */
++    public VentanaCatalogo(String busquedaInicial) {
++        this.busquedaInicial = busquedaInicial == null ? "" : busquedaInicial;
++        this.busqueda = this.busquedaInicial;
++    }
++
++    /**
++     * Construye la pantalla.
++     *
++     * @return raíz de la pantalla
++     */
++    public Parent construir() {
++        Label titulo = new Label("Tu material de estudio");
++        titulo.getStyleClass().add("titulo-pagina");
++        Label subtitulo = new Label("Lecturas cortas para aprender a tu ritmo. Elige un tema y empieza.");
++        subtitulo.getStyleClass().add("subtitulo");
++
++        HBox filtroAreas = construirFiltroAreas();
++
++        mensajeVacio = Componentes.mensajeVacio("");
++        mensajeVacio.setVisible(false);
++        mensajeVacio.setManaged(false);
++
++        tarjetas = new FlowPane(20, 20);
++        tarjetas.setPrefWrapLength(1000);
++
++        VBox contenido = new VBox(8, titulo, subtitulo, filtroAreas, mensajeVacio, tarjetas);
++        VBox.setMargin(filtroAreas, new Insets(16, 0, 12, 0));
++        contenido.setPadding(new Insets(28, 32, 20, 32));
++
++        ScrollPane scroll = new ScrollPane(contenido);
++        scroll.setFitToWidth(true);
++        scroll.getStyleClass().add("scroll-transparente");
++        tarjetas.prefWrapLengthProperty().bind(scroll.widthProperty().subtract(80));
++
++        BorderPane raiz = new BorderPane(scroll);
++        raiz.setTop(Componentes.encabezadoEstudiante(busquedaInicial, texto -> {
++            busqueda = texto;
++            refrescar();
++        }));
++        raiz.setBottom(Componentes.pie("Espacio del estudiante"));
++        raiz.getStyleClass().add("raiz");
++
++        refrescar();
++        return raiz;
++    }
++
++    private HBox construirFiltroAreas() {
++        Label etiqueta = new Label("Área");
++        etiqueta.getStyleClass().add("etiqueta-campo");
++        etiqueta.setMinWidth(60);
++
++        FlowPane chips = new FlowPane(10, 10);
++        ToggleGroup grupo = new ToggleGroup();
++        ToggleButton todas = crearChip("Todas", null, grupo);
++        todas.setSelected(true);
++        chips.getChildren().add(todas);
++        try {
++            for (Area area : controlador.listarAreas()) {
++                chips.getChildren().add(crearChip(area.getNombre(), area, grupo));
++            }
++        } catch (SQLException e) {
++            Componentes.mostrarError("Error", "No se pudieron cargar las áreas.");
++        }
++        // Siempre debe haber un área seleccionada (o "Todas").
++        grupo.selectedToggleProperty().addListener((obs, anterior, nueva) -> {
++            if (nueva == null) {
++                anterior.setSelected(true);
++            }
++        });
++
++        etiqueta.setPadding(new Insets(8, 0, 0, 0));
++        HBox fila = new HBox(16, etiqueta, chips);
++        fila.setAlignment(Pos.TOP_LEFT);
++        return fila;
++    }
++
++    private ToggleButton crearChip(String texto, Area area, ToggleGroup grupo) {
++        ToggleButton chip = new ToggleButton(texto);
++        chip.getStyleClass().add("chip");
++        chip.setToggleGroup(grupo);
++        chip.selectedProperty().addListener((obs, antes, ahora) -> {
++            chip.setGraphic(ahora ? Componentes.colorear(Componentes.icono(Componentes.ICONO_CHECK, 16), "white") : null);
++            if (ahora) {
++                areaSeleccionada = area;
++                refrescar();
++            }
++        });
++        return chip;
++    }
++
++    /** Vuelve a consultar el catálogo con la búsqueda y el área actuales. */
++    private void refrescar() {
++        if (tarjetas == null) {
++            return;
++        }
++        tarjetas.getChildren().clear();
++        try {
++            idsFavoritos = new HashSet<>(controlador.idsFavoritos());
++            CatalogoControlador.ResultadoCatalogo resultado = controlador.consultar(busqueda, areaSeleccionada);
++            if (resultado.estaVacio()) {
++                mensajeVacio.setText(resultado.mensajeVacio());
++                mensajeVacio.setVisible(true);
++                mensajeVacio.setManaged(true);
++                return;
++            }
++            mensajeVacio.setVisible(false);
++            mensajeVacio.setManaged(false);
++            List<Material> materiales = resultado.materiales();
++            for (int i = 0; i < materiales.size(); i++) {
++                tarjetas.getChildren().add(crearTarjeta(materiales.get(i), i == 0));
++            }
++        } catch (SQLException e) {
++            mensajeVacio.setText("No se pudo cargar el catálogo. Revisa la conexión con la base de datos.");
++            mensajeVacio.setVisible(true);
++            mensajeVacio.setManaged(true);
++        }
++    }
++
++    private VBox crearTarjeta(Material material, boolean destacada) {
++        Button corazon = Componentes.botonCorazon(idsFavoritos.contains(material.getIdMaterial()));
++        corazon.setOnAction(e -> alternarFavorito(material, corazon));
++        String busquedaActual = busqueda;
++        return Componentes.tarjetaMaterial(material, corazon, null, destacada,
++                () -> AulaAllApp.mostrarLectura(material.getIdMaterial(),
++                        () -> AulaAllApp.mostrarCatalogo(busquedaActual)));
++    }
++
++    /**
++     * Guarda el material en favoritos (RF-08). Si ya estaba guardado, avisa que no se duplica
++     * y ofrece quitarlo.
++     */
++    private void alternarFavorito(Material material, Button corazon) {
++        try {
++            if (favoritos.guardar(material.getIdMaterial())) {
++                idsFavoritos.add(material.getIdMaterial());
++                Componentes.actualizarCorazon(corazon, true);
++            } else {
++                boolean quitar = Componentes.confirmar("Ya está en favoritos",
++                        "\"" + material.getTitulo() + "\"\n\n" + FavoritosControlador.MSG_YA_EN_FAVORITOS
++                                + "\n¿Quieres quitarlo de tus favoritos?",
++                        "Quitar de favoritos", "Mantener");
++                if (quitar && favoritos.quitar(material.getIdMaterial())) {
++                    idsFavoritos.remove(material.getIdMaterial());
++                    Componentes.actualizarCorazon(corazon, false);
++                }
++            }
++        } catch (SQLException e) {
++            Componentes.mostrarError("Favoritos", "No se pudo guardar el favorito. Intenta de nuevo.");
++        }
++    }
+ }
+Index: src/main/java/aulaall/util/CifradoContrasenia.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package aulaall.util;\r\n\r\npublic class CifradoContrasenia {\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/aulaall/util/CifradoContrasenia.java b/src/main/java/aulaall/util/CifradoContrasenia.java
+--- a/src/main/java/aulaall/util/CifradoContrasenia.java	(revision e3ca48e2927500b6324216294e251bce273fd301)
++++ b/src/main/java/aulaall/util/CifradoContrasenia.java	(date 1796662817528)
+@@ -1,4 +1,48 @@
+ package aulaall.util;
+ 
+-public class CifradoContrasenia {
++import org.mindrot.jbcrypt.BCrypt;
++
++/**
++ * Cifrado de contraseñas con BCrypt (RNF-02).
++ * En la base de datos sólo se guarda el hash; la contraseña original nunca se almacena.
++ */
++public final class CifradoContrasenia {
++
++    /** Costo de BCrypt: 2^10 iteraciones, buen equilibrio entre seguridad y velocidad. */
++    private static final int COSTO = 10;
++
++    private CifradoContrasenia() {
++    }
++
++    /**
++     * Genera el hash de una contraseña.
++     *
++     * @param contrasenia contraseña en texto plano
++     * @return hash BCrypt (60 caracteres, incluye la sal)
++     * @throws IllegalArgumentException si la contraseña es {@code null}
++     */
++    public static String hashear(String contrasenia) {
++        if (contrasenia == null) {
++            throw new IllegalArgumentException("La contraseña no puede ser nula");
++        }
++        return BCrypt.hashpw(contrasenia, BCrypt.gensalt(COSTO));
++    }
++
++    /**
++     * Verifica una contraseña contra el hash guardado.
++     *
++     * @param contrasenia contraseña escrita por el usuario
++     * @param hash        hash guardado en la base de datos
++     * @return {@code true} si coinciden; {@code false} si no coinciden o el hash no es válido
++     */
++    public static boolean verificar(String contrasenia, String hash) {
++        if (contrasenia == null || hash == null || hash.isBlank()) {
++            return false;
++        }
++        try {
++            return BCrypt.checkpw(contrasenia, hash);
++        } catch (IllegalArgumentException hashInvalido) {
++            return false;
++        }
++    }
+ }
+Index: src/main/java/aulaall/controlador/LecturaControlador.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package aulaall.controlador;\r\n\r\npublic class LecturaControlador {\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/aulaall/controlador/LecturaControlador.java b/src/main/java/aulaall/controlador/LecturaControlador.java
+--- a/src/main/java/aulaall/controlador/LecturaControlador.java	(revision e3ca48e2927500b6324216294e251bce273fd301)
++++ b/src/main/java/aulaall/controlador/LecturaControlador.java	(date 1796663369201)
+@@ -1,4 +1,316 @@
+ package aulaall.controlador;
+ 
++import aulaall.modelo.dao.LecturaDAO;
++import aulaall.modelo.dao.MaterialDAO;
++import aulaall.modelo.dao.UsuarioDAO;
++import aulaall.modelo.entidades.Lectura;
++import aulaall.modelo.entidades.Material;
++import aulaall.modelo.entidades.Usuario;
++import aulaall.util.SesionActual;
++import aulaall.util.Validador;
++
++import java.sql.SQLException;
++import java.time.LocalDateTime;
++
++/**
++ * Lógica del modo lectura sin distracciones (RF-05): abrir el material, retomar
++ * la lectura donde quedó (RF-09), ajustar el tamaño de letra (RF-06), cambiar el
++ * tema de color (RF-07) y guardar el progreso sin perderlo (RNF-05).
++ */
+ public class LecturaControlador {
++
++    /** Caso de fallo de RF-05: el material no existe o está dañado. */
++    public static final String MSG_NO_SE_PUDO_ABRIR = "No se pudo abrir este material";
++    /** Caso de fallo de RF-09: el punto guardado ya no existe. */
++    public static final String MSG_MATERIAL_CAMBIO =
++            "El docente modificó este material desde tu última lectura, así que se abrirá desde el inicio.";
++    /** Caso de fallo de RF-06: se intenta agrandar más del máximo. */
++    public static final String MSG_TAMANIO_MAXIMO =
++            "La letra ya está en el tamaño máximo (" + Usuario.TAMANIO_LETRA_MAXIMO + " px). No se puede agrandar más.";
++    /** Se intenta achicar por debajo del mínimo legible (RNF-03). */
++    public static final String MSG_TAMANIO_MINIMO =
++            "La letra ya está en el tamaño mínimo (" + Usuario.TAMANIO_LETRA_MINIMO + " px).";
++    /** Caso de fallo de RF-07. */
++    public static final String MSG_ERROR_TEMA =
++            "No se pudo aplicar el tema de color. Se restauró el tema anterior.";
++    /** Caso de fallo de RNF-05. */
++    public static final String MSG_ERROR_PROGRESO = "No se pudo guardar el progreso de lectura";
++    /** Píxeles que cambia la letra con cada clic en A+ o A−. */
++    public static final int PASO_TAMANIO = 2;
++    /** Tiempo máximo de apertura de un material (RNF-01). */
++    public static final long TIEMPO_MAXIMO_APERTURA_MS = 4000;
++
++    /**
++     * Temas de color del modo lectura (RF-07). Todos cumplen un contraste mínimo de 4.5:1
++     * entre texto y fondo (WCAG 2.1 AA, RNF-03).
++     */
++    public enum Tema {
++        AZUL("azul", "Azul", "#EAF1FB", "#1F2937", "#1D4E89", "#1D4E89"),
++        CLARO("claro", "Claro", "#FFFFFF", "#1F2937", "#1D4E89", "#1D4E89"),
++        SEPIA("sepia", "Sepia", "#F6EEDC", "#3B2F1E", "#6B3F10", "#6B3F10"),
++        OSCURO("oscuro", "Oscuro", "#1F2937", "#F3F4F6", "#FFC83D", "#FFC83D");
++
++        private final String codigo;
++        private final String etiqueta;
++        private final String fondo;
++        private final String texto;
++        private final String titulo;
++        private final String acento;
++
++        Tema(String codigo, String etiqueta, String fondo, String texto, String titulo, String acento) {
++            this.codigo = codigo;
++            this.etiqueta = etiqueta;
++            this.fondo = fondo;
++            this.texto = texto;
++            this.titulo = titulo;
++            this.acento = acento;
++        }
++
++        /**
++         * @param codigo código guardado en la base de datos
++         * @return el tema correspondiente, o {@link #AZUL} si no se reconoce
++         */
++        public static Tema desdeCodigo(String codigo) {
++            for (Tema t : values()) {
++                if (t.codigo.equalsIgnoreCase(codigo)) {
++                    return t;
++                }
++            }
++            return AZUL;
++        }
++
++        public String getCodigo() {
++            return codigo;
++        }
++
++        public String getEtiqueta() {
++            return etiqueta;
++        }
++
++        public String getFondo() {
++            return fondo;
++        }
++
++        public String getTexto() {
++            return texto;
++        }
++
++        public String getTitulo() {
++            return titulo;
++        }
++
++        public String getAcento() {
++            return acento;
++        }
++
++        @Override
++        public String toString() {
++            return "Tema: " + etiqueta;
++        }
++    }
++
++    /**
++     * Resultado de abrir un material.
++     *
++     * @param material        material con su contenido, o {@code null} si no se pudo abrir
++     * @param posicionInicial carácter desde donde se debe mostrar
++     * @param aviso           mensaje para el estudiante, o {@code null} si no hay nada que avisar
++     */
++    public record Apertura(Material material, int posicionInicial, String aviso) {
++        /** @return {@code true} si el material se puede mostrar. */
++        public boolean exitosa() {
++            return material != null;
++        }
++    }
++
++    /**
++     * Resultado de cambiar el tamaño de letra.
++     *
++     * @param tamanio nuevo tamaño (igual al anterior si no se pudo cambiar)
++     * @param aviso   mensaje si se llegó a un límite, o {@code null}
++     */
++    public record AjusteTamanio(int tamanio, String aviso) {
++    }
++
++    private final MaterialDAO materialDAO;
++    private final LecturaDAO lecturaDAO;
++    private final UsuarioDAO usuarioDAO;
++
++    public LecturaControlador() {
++        this(new MaterialDAO(), new LecturaDAO(), new UsuarioDAO());
++    }
++
++    public LecturaControlador(MaterialDAO materialDAO, LecturaDAO lecturaDAO, UsuarioDAO usuarioDAO) {
++        this.materialDAO = materialDAO;
++        this.lecturaDAO = lecturaDAO;
++        this.usuarioDAO = usuarioDAO;
++    }
++
++    /**
++     * Abre un material para el estudiante: trae su contenido, calcula dónde retomar la lectura
++     * y lo registra en el historial.
++     *
++     * @param idMaterial material a abrir
++     * @return resultado de la apertura (con aviso si hubo algún problema)
++     */
++    public Apertura abrir(int idMaterial) {
++        Material material;
++        try {
++            material = materialDAO.buscarPorId(idMaterial);
++        } catch (SQLException e) {
++            return new Apertura(null, 0, MSG_NO_SE_PUDO_ABRIR);
++        }
++        if (material == null || material.getContenido() == null || material.getContenido().isBlank()) {
++            return new Apertura(null, 0, MSG_NO_SE_PUDO_ABRIR);
++        }
++
++        int idUsuario = SesionActual.getUsuario().getIdUsuario();
++        int posicion = 0;
++        String aviso = null;
++        try {
++            Lectura previa = lecturaDAO.obtener(idUsuario, idMaterial);
++            if (previa != null) {
++                posicion = calcularPosicionInicial(previa.getPosicion(), material.getContenido().length(),
++                        previa.getFechaUltimaLectura(), material.getFechaPublicacion());
++                if (posicion < 0) {
++                    posicion = 0;
++                    aviso = MSG_MATERIAL_CAMBIO;
++                }
++            }
++            lecturaDAO.registrarApertura(idUsuario, idMaterial);
++        } catch (SQLException e) {
++            aviso = MSG_ERROR_PROGRESO;
++        }
++        return new Apertura(material, posicion, aviso);
++    }
++
++    /**
++     * Decide desde qué carácter retomar la lectura (RF-09).
++     *
++     * @param posicionGuardada   posición guardada la última vez
++     * @param longitudContenido  longitud actual del texto
++     * @param fechaUltimaLectura última vez que el estudiante lo leyó
++     * @param fechaPublicacion   fecha de la última versión del material
++     * @return la posición desde donde retomar, o {@code -1} si el punto guardado ya no existe
++     * (el material cambió) y se debe abrir desde el inicio avisando al estudiante
++     */
++    public static int calcularPosicionInicial(int posicionGuardada, int longitudContenido,
++                                              LocalDateTime fechaUltimaLectura, LocalDateTime fechaPublicacion) {
++        if (posicionGuardada <= 0) {
++            return 0;
++        }
++        if (posicionGuardada > longitudContenido) {
++            return -1;
++        }
++        if (fechaUltimaLectura != null && fechaPublicacion != null && fechaPublicacion.isAfter(fechaUltimaLectura)) {
++            return -1;
++        }
++        return posicionGuardada;
++    }
++
++    /**
++     * Guarda el punto donde va la lectura (RF-09, RNF-05).
++     *
++     * @param idMaterial material
++     * @param posicion   carácter actual
++     * @throws SQLException si no se pudo guardar
++     */
++    public void guardarProgreso(int idMaterial, int posicion) throws SQLException {
++        lecturaDAO.guardarProgreso(SesionActual.getUsuario().getIdUsuario(), idMaterial, posicion);
++    }
++
++    /**
++     * Convierte la posición del scroll (0 a 1) en el carácter del texto.
++     *
++     * @param fraccion  posición vertical del scroll entre 0 y 1
++     * @param longitud  longitud del texto
++     * @return carácter aproximado donde va la lectura
++     */
++    public static int fraccionAPosicion(double fraccion, int longitud) {
++        double f = Math.max(0, Math.min(1, Double.isNaN(fraccion) ? 0 : fraccion));
++        return (int) Math.round(f * longitud);
++    }
++
++    /**
++     * Convierte un carácter del texto en la posición del scroll (0 a 1).
++     *
++     * @param posicion carácter
++     * @param longitud longitud del texto
++     * @return fracción entre 0 y 1
++     */
++    public static double posicionAFraccion(int posicion, int longitud) {
++        if (longitud <= 0) {
++            return 0;
++        }
++        return Math.max(0, Math.min(1, posicion / (double) longitud));
++    }
++
++    /**
++     * Calcula el nuevo tamaño de letra al pulsar A+ o A− (RF-06).
++     *
++     * @param actual tamaño actual
++     * @param cambio píxeles a sumar (positivo) o restar (negativo)
++     * @return nuevo tamaño y aviso si se alcanzó un límite
++     */
++    public static AjusteTamanio ajustarTamanio(int actual, int cambio) {
++        int nuevo = actual + cambio;
++        if (nuevo > Usuario.TAMANIO_LETRA_MAXIMO) {
++            return actual >= Usuario.TAMANIO_LETRA_MAXIMO
++                    ? new AjusteTamanio(actual, MSG_TAMANIO_MAXIMO)
++                    : new AjusteTamanio(Usuario.TAMANIO_LETRA_MAXIMO, null);
++        }
++        if (nuevo < Usuario.TAMANIO_LETRA_MINIMO) {
++            return actual <= Usuario.TAMANIO_LETRA_MINIMO
++                    ? new AjusteTamanio(actual, MSG_TAMANIO_MINIMO)
++                    : new AjusteTamanio(Usuario.TAMANIO_LETRA_MINIMO, null);
++        }
++        return new AjusteTamanio(nuevo, null);
++    }
++
++    /**
++     * Nombre amigable de un tamaño de letra, para mostrarlo junto a los botones A− y A+.
++     *
++     * @param tamanio tamaño en píxeles
++     * @return "Normal", "Grande", "Muy grande" o "Máximo"
++     */
++    public static String describirTamanio(int tamanio) {
++        if (tamanio >= Usuario.TAMANIO_LETRA_MAXIMO) {
++            return "Máximo";
++        }
++        if (tamanio >= 28) {
++            return "Muy grande";
++        }
++        if (tamanio >= 22) {
++            return "Grande";
++        }
++        return "Normal";
++    }
++
++    /**
++     * Guarda el tamaño de letra y el tema para que se mantengan en todos los materiales (RF-06, RF-07).
++     *
++     * @param tamanio tamaño de letra
++     * @param tema    tema de color
++     * @throws SQLException si no se pudo guardar
++     */
++    public void guardarPreferencias(int tamanio, Tema tema) throws SQLException {
++        if (!Validador.esTamanioLetraValido(tamanio)) {
++            throw new IllegalArgumentException("Tamaño de letra fuera de rango: " + tamanio);
++        }
++        Usuario u = SesionActual.getUsuario();
++        usuarioDAO.actualizarPreferencias(u.getIdUsuario(), tamanio, tema.getCodigo());
++        u.setTamanioLetra(tamanio);
++        u.setTemaColor(tema.getCodigo());
++    }
++
++    /** @return tamaño de letra guardado del estudiante (mínimo 16 por RNF-03). */
++    public int tamanioActual() {
++        int t = SesionActual.getUsuario().getTamanioLetra();
++        return Validador.esTamanioLetraValido(t) ? t : Usuario.TAMANIO_LETRA_POR_DEFECTO;
++    }
++
++    /** @return tema de color guardado del estudiante. */
++    public Tema temaActual() {
++        return Tema.desdeCodigo(SesionActual.getUsuario().getTemaColor());
++    }
+ }
+Index: src/main/java/aulaall/util/SesionActual.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package aulaall.util;\r\n\r\npublic class SesionActual {\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/aulaall/util/SesionActual.java b/src/main/java/aulaall/util/SesionActual.java
+--- a/src/main/java/aulaall/util/SesionActual.java	(revision e3ca48e2927500b6324216294e251bce273fd301)
++++ b/src/main/java/aulaall/util/SesionActual.java	(date 1796662817814)
+@@ -1,4 +1,56 @@
+ package aulaall.util;
+ 
+-public class SesionActual {
++import aulaall.modelo.entidades.Usuario;
++
++/**
++ * Guarda el usuario que inició sesión mientras la aplicación está abierta (RF-01, RF-15).
++ * También indica si hay una carga de archivo en curso, para avisar antes de cerrar sesión.
++ */
++public final class SesionActual {
++
++    private static Usuario usuario;
++    private static volatile boolean cargaEnCurso;
++
++    private SesionActual() {
++    }
++
++    /**
++     * Inicia la sesión del usuario autenticado.
++     *
++     * @param usuarioAutenticado usuario que ingresó correctamente
++     */
++    public static void iniciar(Usuario usuarioAutenticado) {
++        usuario = usuarioAutenticado;
++        cargaEnCurso = false;
++    }
++
++    /** Cierra la sesión actual. */
++    public static void cerrar() {
++        usuario = null;
++        cargaEnCurso = false;
++    }
++
++    /** @return usuario con sesión iniciada, o {@code null} si no hay sesión. */
++    public static Usuario getUsuario() {
++        return usuario;
++    }
++
++    /** @return {@code true} si hay un usuario con sesión iniciada. */
++    public static boolean haySesion() {
++        return usuario != null;
++    }
++
++    /** @return {@code true} si se está subiendo un archivo en este momento. */
++    public static boolean isCargaEnCurso() {
++        return cargaEnCurso;
++    }
++
++    /**
++     * Marca si hay una carga de archivo en curso.
++     *
++     * @param enCurso {@code true} al empezar la carga, {@code false} al terminar
++     */
++    public static void setCargaEnCurso(boolean enCurso) {
++        cargaEnCurso = enCurso;
++    }
+ }
+Index: src/main/java/aulaall/util/Validador.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package aulaall.util;\r\n\r\npublic class Validador {\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/aulaall/util/Validador.java b/src/main/java/aulaall/util/Validador.java
+--- a/src/main/java/aulaall/util/Validador.java	(revision e3ca48e2927500b6324216294e251bce273fd301)
++++ b/src/main/java/aulaall/util/Validador.java	(date 1796663120180)
+@@ -1,4 +1,171 @@
+ package aulaall.util;
+ 
+-public class Validador {
++import aulaall.modelo.entidades.Usuario;
++
++import java.io.File;
++import java.util.Locale;
++import java.util.regex.Pattern;
++
++/**
++ * Validaciones de datos de entrada. Cada método devuelve el mensaje de error que
++ * se le muestra al usuario, o {@code null} si el dato es válido.
++ */
++public final class Validador {
++
++    /** Mínimo de caracteres de una contraseña (RNF-02). */
++    public static final int LONGITUD_MINIMA_CONTRASENIA = 8;
++    /** Máximo de caracteres de un título (columna VARCHAR(150)). */
++    public static final int LONGITUD_MAXIMA_TITULO = 150;
++    /** Extensiones de archivo permitidas al subir material (RF-11). */
++    public static final String[] EXTENSIONES_PERMITIDAS = {".txt", ".md"};
++    /** Tamaño máximo de archivo: 60 KB, cabe en la columna TEXT de MySQL (RF-11). */
++    public static final long TAMANIO_MAXIMO_ARCHIVO_BYTES = 60L * 1024;
++    /** Palabras por minuto usadas para estimar el tiempo de lectura. */
++    public static final int PALABRAS_POR_MINUTO = 200;
++
++    private static final Pattern CORREO_INSTITUCIONAL =
++            Pattern.compile("^[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+\\.)*autonoma\\.edu\\.co$");
++
++    private Validador() {
++    }
++
++    /**
++     * Valida que el correo sea institucional de la UAM (termina en autonoma.edu.co).
++     *
++     * @param correo correo escrito
++     * @return mensaje de error o {@code null} si es válido
++     */
++    public static String validarCorreo(String correo) {
++        if (correo == null || correo.isBlank()) {
++            return "Ingresa tu correo institucional.";
++        }
++        if (!esCorreoInstitucional(correo)) {
++            return "Ingresa un correo institucional válido (@autonoma.edu.co).";
++        }
++        return null;
++    }
++
++    /**
++     * @param correo correo a revisar
++     * @return {@code true} si es un correo @autonoma.edu.co
++     */
++    public static boolean esCorreoInstitucional(String correo) {
++        return correo != null && CORREO_INSTITUCIONAL.matcher(correo.trim().toLowerCase(Locale.ROOT)).matches();
++    }
++
++    /**
++     * Valida la longitud mínima de la contraseña (RNF-02).
++     *
++     * @param contrasenia contraseña escrita
++     * @return mensaje de error o {@code null} si es válida
++     */
++    public static String validarContrasenia(String contrasenia) {
++        if (contrasenia == null || contrasenia.isEmpty()) {
++            return "Ingresa tu contraseña.";
++        }
++        if (contrasenia.length() < LONGITUD_MINIMA_CONTRASENIA) {
++            return "La contraseña debe tener mínimo " + LONGITUD_MINIMA_CONTRASENIA + " caracteres.";
++        }
++        return null;
++    }
++
++    /**
++     * Valida el título de un material.
++     *
++     * @param titulo título escrito por el docente
++     * @return mensaje de error o {@code null} si es válido
++     */
++    public static String validarTitulo(String titulo) {
++        if (titulo == null || titulo.isBlank()) {
++            return "Escribe un título.";
++        }
++        if (titulo.trim().length() > LONGITUD_MAXIMA_TITULO) {
++            return "El título no puede tener más de " + LONGITUD_MAXIMA_TITULO + " caracteres.";
++        }
++        return null;
++    }
++
++    /**
++     * Valida el formato y el tamaño del archivo de material (RF-11).
++     * Si falla por tamaño, el mensaje incluye el tamaño límite permitido.
++     *
++     * @param archivo archivo elegido
++     * @return mensaje de error o {@code null} si es válido
++     */
++    public static String validarArchivoMaterial(File archivo) {
++        if (archivo == null) {
++            return "Elige un archivo.";
++        }
++        if (!archivo.isFile() || !archivo.canRead()) {
++            return "No se pudo leer el archivo seleccionado.";
++        }
++        if (!tieneExtensionPermitida(archivo.getName())) {
++            return "Formato no permitido. Sólo se aceptan archivos de texto ("
++                    + String.join(", ", EXTENSIONES_PERMITIDAS) + ").";
++        }
++        if (archivo.length() == 0) {
++            return "El archivo está vacío.";
++        }
++        if (archivo.length() > TAMANIO_MAXIMO_ARCHIVO_BYTES) {
++            return "El archivo es demasiado grande. El tamaño máximo permitido es "
++                    + (TAMANIO_MAXIMO_ARCHIVO_BYTES / 1024) + " KB.";
++        }
++        return null;
++    }
++
++    /**
++     * @param nombreArchivo nombre del archivo
++     * @return {@code true} si su extensión está en {@link #EXTENSIONES_PERMITIDAS}
++     */
++    public static boolean tieneExtensionPermitida(String nombreArchivo) {
++        if (nombreArchivo == null) {
++            return false;
++        }
++        String nombre = nombreArchivo.toLowerCase(Locale.ROOT);
++        for (String ext : EXTENSIONES_PERMITIDAS) {
++            if (nombre.endsWith(ext)) {
++                return true;
++            }
++        }
++        return false;
++    }
++
++    /**
++     * Indica si un tamaño de letra está dentro de los límites permitidos (RF-06, RNF-03).
++     *
++     * @param tamanio tamaño en píxeles
++     * @return {@code true} si está entre el mínimo y el máximo
++     */
++    public static boolean esTamanioLetraValido(int tamanio) {
++        return tamanio >= Usuario.TAMANIO_LETRA_MINIMO && tamanio <= Usuario.TAMANIO_LETRA_MAXIMO;
++    }
++
++    /**
++     * Indica si el sistema operativo es compatible: Windows 10 u 11 (RNF-04).
++     * Algunas versiones de Java reportan Windows 11 como "Windows 10", por eso se aceptan ambos nombres.
++     *
++     * @param nombreSistema valor de {@code System.getProperty("os.name")}
++     * @return {@code true} si es Windows 10 u 11
++     */
++    public static boolean esSistemaOperativoCompatible(String nombreSistema) {
++        if (nombreSistema == null) {
++            return false;
++        }
++        String nombre = nombreSistema.trim().toLowerCase(Locale.ROOT);
++        return nombre.equals("windows 10") || nombre.equals("windows 11");
++    }
++
++    /**
++     * Estima el tiempo de lectura de un texto a {@value #PALABRAS_POR_MINUTO} palabras por minuto.
++     *
++     * @param texto contenido
++     * @return minutos estimados, mínimo 1 (la base de datos no permite 0)
++     */
++    public static int estimarTiempoLectura(String texto) {
++        if (texto == null || texto.isBlank()) {
++            return 1;
++        }
++        int palabras = texto.trim().split("\\s+").length;
++        return Math.max(1, (int) Math.ceil(palabras / (double) PALABRAS_POR_MINUTO));
++    }
+ }
+Index: src/main/java/aulaall/controlador/FavoritosControlador.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package aulaall.controlador;\r\n\r\npublic class FavoritosControlador {\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/main/java/aulaall/controlador/FavoritosControlador.java b/src/main/java/aulaall/controlador/FavoritosControlador.java
+--- a/src/main/java/aulaall/controlador/FavoritosControlador.java	(revision e3ca48e2927500b6324216294e251bce273fd301)
++++ b/src/main/java/aulaall/controlador/FavoritosControlador.java	(date 1796662971903)
+@@ -1,4 +1,121 @@
+ package aulaall.controlador;
+ 
++import aulaall.modelo.dao.FavoritoDAO;
++import aulaall.modelo.dao.LecturaDAO;
++import aulaall.modelo.entidades.Favorito;
++import aulaall.modelo.entidades.Lectura;
++import aulaall.util.SesionActual;
++
++import java.sql.SQLException;
++import java.time.LocalDate;
++import java.time.LocalDateTime;
++import java.time.format.DateTimeFormatter;
++import java.util.List;
++import java.util.Locale;
++
++/**
++ * Lógica de favoritos (RF-08) y del historial de lectura (RF-10) del estudiante.
++ */
+ public class FavoritosControlador {
++
++    /** Caso de fallo de RF-08: el material ya estaba guardado. */
++    public static final String MSG_YA_EN_FAVORITOS = "Este material ya estaba guardado en tus favoritos. No se duplicó.";
++    /** Lista de favoritos vacía. */
++    public static final String MSG_SIN_FAVORITOS = "Aún no tienes materiales en favoritos";
++    /** Caso de fallo de RF-10: el estudiante no ha leído nada. */
++    public static final String MSG_SIN_HISTORIAL = "Aún no has leído nada";
++
++    private static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern("HH:mm");
++    private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("d 'de' MMMM", new Locale("es", "CO"));
++    private static final DateTimeFormatter FECHA_CON_ANIO = DateTimeFormatter.ofPattern("d 'de' MMMM 'de' yyyy", new Locale("es", "CO"));
++
++    private final FavoritoDAO favoritoDAO;
++    private final LecturaDAO lecturaDAO;
++
++    public FavoritosControlador() {
++        this(new FavoritoDAO(), new LecturaDAO());
++    }
++
++    public FavoritosControlador(FavoritoDAO favoritoDAO, LecturaDAO lecturaDAO) {
++        this.favoritoDAO = favoritoDAO;
++        this.lecturaDAO = lecturaDAO;
++    }
++
++    /**
++     * Guarda un material en favoritos.
++     *
++     * @param idMaterial material a guardar
++     * @return {@code true} si se guardó; {@code false} si ya estaba (no se duplica)
++     * @throws SQLException si falla el guardado
++     */
++    public boolean guardar(int idMaterial) throws SQLException {
++        return favoritoDAO.agregar(idUsuario(), idMaterial);
++    }
++
++    /**
++     * Quita un material de favoritos.
++     *
++     * @param idMaterial material a quitar
++     * @return {@code true} si se quitó
++     * @throws SQLException si falla el borrado
++     */
++    public boolean quitar(int idMaterial) throws SQLException {
++        return favoritoDAO.eliminar(idUsuario(), idMaterial);
++    }
++
++    /**
++     * @param idMaterial material
++     * @return {@code true} si está en favoritos del estudiante
++     * @throws SQLException si falla la consulta
++     */
++    public boolean esFavorito(int idMaterial) throws SQLException {
++        return favoritoDAO.existe(idUsuario(), idMaterial);
++    }
++
++    /**
++     * @return favoritos del estudiante, del más reciente al más antiguo
++     * @throws SQLException si falla la consulta
++     */
++    public List<Favorito> listarFavoritos() throws SQLException {
++        return favoritoDAO.listarPorUsuario(idUsuario());
++    }
++
++    /**
++     * @return historial de lectura, del más reciente al más antiguo (RF-10)
++     * @throws SQLException si falla la consulta
++     */
++    public List<Lectura> listarHistorial() throws SQLException {
++        return lecturaDAO.historial(idUsuario());
++    }
++
++    /**
++     * Texto amigable de la última lectura: "Leído hoy · 10:30", "Leído ayer · 16:15"
++     * o "Leído el 23 de octubre · 09:00".
++     *
++     * @param fecha fecha de la última lectura
++     * @param hoy   fecha actual
++     * @return descripción para la tarjeta del historial
++     */
++    public static String describirFechaLectura(LocalDateTime fecha, LocalDate hoy) {
++        if (fecha == null) {
++            return "";
++        }
++        LocalDate dia = fecha.toLocalDate();
++        String hora = fecha.format(HORA);
++        if (dia.equals(hoy)) {
++            return "Leído hoy · " + hora;
++        }
++        if (dia.equals(hoy.minusDays(1))) {
++            return "Leído ayer · " + hora;
++        }
++        DateTimeFormatter formato = dia.getYear() == hoy.getYear() ? FECHA : FECHA_CON_ANIO;
++        return "Leído el " + fecha.format(formato) + " · " + hora;
++    }
++
++    private int idUsuario() {
++        if (!SesionActual.haySesion()) {
++            throw new IllegalStateException("No hay una sesión iniciada.");
++        }
++        return SesionActual.getUsuario().getIdUsuario();
++    }
+ }

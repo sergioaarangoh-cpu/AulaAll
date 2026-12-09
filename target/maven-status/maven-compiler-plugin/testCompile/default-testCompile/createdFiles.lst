@@ -1,0 +1,4 @@
+aulaall\util\CifradoContraseniaTest.class
+aulaall\util\ValidadorTest.class
+aulaall\controlador\ControladoresTest.class
+aulaall\modelo\dao\BaseDatosIntegracionTest.class
