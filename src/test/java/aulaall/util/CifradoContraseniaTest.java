@@ -6,6 +6,12 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/**
+ * Pruebas del cifrado hash de contraseñas.
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.0
+ */
 class CifradoContraseniaTest {
 
     @Test

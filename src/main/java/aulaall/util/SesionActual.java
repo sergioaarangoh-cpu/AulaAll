@@ -4,7 +4,9 @@ import aulaall.modelo.entidades.Usuario;
 
 /**
  * Guarda el usuario que inició sesión mientras la aplicación está abierta (RF-01, RF-15).
- * También indica si hay una carga de archivo en curso, para avisar antes de cerrar sesión.
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.0
  */
 public final class SesionActual {
 
@@ -30,17 +32,23 @@ public final class SesionActual {
         cargaEnCurso = false;
     }
 
-    /** @return usuario con sesión iniciada, o {@code null} si no hay sesión. */
+    /**
+     * @return usuario con sesión iniciada, o null si no hay sesión
+     */
     public static Usuario getUsuario() {
         return usuario;
     }
 
-    /** @return {@code true} si hay un usuario con sesión iniciada. */
+    /**
+     * @return true si hay un usuario con sesión iniciada
+     */
     public static boolean haySesion() {
         return usuario != null;
     }
 
-    /** @return {@code true} si se está subiendo un archivo en este momento. */
+    /**
+     * @return true si se está subiendo un archivo en este momento
+     */
     public static boolean isCargaEnCurso() {
         return cargaEnCurso;
     }
@@ -48,7 +56,7 @@ public final class SesionActual {
     /**
      * Marca si hay una carga de archivo en curso.
      *
-     * @param enCurso {@code true} al empezar la carga, {@code false} al terminar
+     * @param enCurso true al empezar la carga, false al terminar
      */
     public static void setCargaEnCurso(boolean enCurso) {
         cargaEnCurso = enCurso;

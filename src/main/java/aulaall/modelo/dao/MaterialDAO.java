@@ -14,16 +14,12 @@ import java.util.List;
 
 /**
  * Consultas, inserción, actualización y borrado de material de estudio.
- * <ul>
- *     <li>Catálogo (RF-03), filtro por área (RF-02) y búsqueda (RF-04).</li>
- *     <li>Carga de material con su área (RF-11, RF-12).</li>
- *     <li>Edición y borrado restringidos al autor (RF-13, RF-14).</li>
- * </ul>
- * Las consultas de listado no traen el contenido para que el catálogo cargue rápido (RNF-01).
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.0
  */
 public class MaterialDAO {
 
-    /** Columnas del listado: todo menos el contenido. */
     private static final String SELECT_RESUMEN =
             "SELECT m.id_material, m.titulo, m.tiempo_lectura_min, m.fecha_publicacion, "
                     + "m.id_area, a.nombre AS nombre_area, m.id_docente, u.nombre AS nombre_docente "
@@ -55,8 +51,8 @@ public class MaterialDAO {
     /**
      * Busca material por título o palabra clave del contenido, opcionalmente dentro de un área (RF-02, RF-04).
      *
-     * @param texto  texto a buscar; {@code null} o vacío para no filtrar por texto
-     * @param idArea área a filtrar; {@code null} para todas
+     * @param texto texto a buscar
+     * @param idArea área a filtrar
      * @return materiales que cumplen los filtros, primero los que coinciden en el título
      * @throws SQLException si falla la consulta
      */
@@ -70,7 +66,6 @@ public class MaterialDAO {
             sql.append("AND m.id_area = ? ");
         }
         if (hayTexto) {
-            // Primero los que tienen el texto en el título.
             sql.append("ORDER BY (m.titulo LIKE ?) DESC, m.fecha_publicacion DESC, m.id_material DESC");
         } else {
             sql.append("ORDER BY m.fecha_publicacion DESC, m.id_material DESC");
@@ -128,7 +123,7 @@ public class MaterialDAO {
      * Trae un material completo, incluido su contenido, para el modo lectura (RF-05).
      *
      * @param idMaterial id del material
-     * @return el material o {@code null} si ya no existe
+     * @return el material o null si ya no existe
      * @throws SQLException si falla la consulta
      */
     public Material buscarPorId(int idMaterial) throws SQLException {
@@ -180,14 +175,11 @@ public class MaterialDAO {
     }
 
     /**
-     * Actualiza un material. Sólo se modifica si {@code idDocente} es su autor (RF-13).
-     * Si {@code material.getContenido()} es {@code null}, se conserva el contenido actual.
-     * Si se reemplaza el contenido, la fecha de publicación pasa a ser la actual: así el modo
-     * lectura sabe que el punto guardado por los estudiantes ya no es válido (caso de fallo de RF-09).
+     * Actualiza un material.
      *
-     * @param material  datos nuevos (id, título, área, tiempo y opcionalmente contenido)
+     * @param material datos nuevos (id, título, área, tiempo y opcionalmente contenido)
      * @param idDocente docente que intenta editar
-     * @return {@code true} si se actualizó; {@code false} si no existe o no es del docente
+     * @return true si se actualizó
      * @throws SQLException si falla la actualización
      */
     public boolean actualizar(Material material, int idDocente) throws SQLException {
@@ -211,12 +203,11 @@ public class MaterialDAO {
     }
 
     /**
-     * Elimina un material. Sólo se borra si {@code idDocente} es su autor (RF-14).
-     * Sus favoritos y lecturas se borran en cascada.
+     * Elimina un material.
      *
      * @param idMaterial id del material
-     * @param idDocente  docente que intenta borrar
-     * @return {@code true} si se eliminó
+     * @param idDocente docente que intenta borrar
+     * @return true si se eliminó
      * @throws SQLException si falla el borrado
      */
     public boolean eliminar(int idMaterial, int idDocente) throws SQLException {

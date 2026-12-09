@@ -3,10 +3,10 @@ package aulaall.modelo.entidades;
 import java.time.LocalDateTime;
 
 /**
- * Usuario del sistema (estudiante o docente). Corresponde a la tabla {@code usuario}.
- * <p>
- * Guarda también las preferencias de lectura del estudiante: tamaño de letra (RF-06)
- * y tema de color (RF-07), para que se mantengan en todos los materiales.
+ * Usuario del sistema (estudiante o docente).
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 2.0
  */
 public class Usuario {
 
@@ -38,12 +38,16 @@ public class Usuario {
         this.rol = rol;
     }
 
-    /** @return {@code true} si el usuario es docente. */
+    /**
+     * @return true si el usuario es docente
+     */
     public boolean esDocente() {
         return rol != null && rol.esDocente();
     }
 
-    /** @return {@code true} si el usuario es estudiante. */
+    /**
+     * @return true si el usuario es estudiante
+     */
     public boolean esEstudiante() {
         return rol != null && rol.esEstudiante();
     }

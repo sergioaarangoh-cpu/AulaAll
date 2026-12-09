@@ -13,18 +13,19 @@ import java.sql.SQLException;
 import java.time.LocalDateTime;
 
 /**
- * Lógica del modo lectura sin distracciones (RF-05): abrir el material, retomar
- * la lectura donde quedó (RF-09), ajustar el tamaño de letra (RF-06), cambiar el
- * tema de color (RF-07) y guardar el progreso sin perderlo (RNF-05).
+ * Lógica del modo lectura sin distracciones (RF-05).
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.4
  */
 public class LecturaControlador {
 
-    /** Caso de fallo de RF-05: el material no existe o está dañado. */
+    /** Caso de fallo de RF-05. */
     public static final String MSG_NO_SE_PUDO_ABRIR = "No se pudo abrir este material";
-    /** Caso de fallo de RF-09: el punto guardado ya no existe. */
+    /** Caso de fallo de RF-09. */
     public static final String MSG_MATERIAL_CAMBIO =
             "El docente modificó este material desde tu última lectura, así que se abrirá desde el inicio.";
-    /** Caso de fallo de RF-06: se intenta agrandar más del máximo. */
+    /** Caso de fallo de RF-06. */
     public static final String MSG_TAMANIO_MAXIMO =
             "La letra ya está en el tamaño máximo (" + Usuario.TAMANIO_LETRA_MAXIMO + " px). No se puede agrandar más.";
     /** Se intenta achicar por debajo del mínimo legible (RNF-03). */
@@ -40,10 +41,7 @@ public class LecturaControlador {
     /** Tiempo máximo de apertura de un material (RNF-01). */
     public static final long TIEMPO_MAXIMO_APERTURA_MS = 4000;
 
-    /**
-     * Temas de color del modo lectura (RF-07). Todos cumplen un contraste mínimo de 4.5:1
-     * entre texto y fondo (WCAG 2.1 AA, RNF-03).
-     */
+    /** Temas de color del modo lectura (RF-07). */
     public enum Tema {
         AZUL("azul", "Azul", "#EAF1FB", "#1F2937", "#1D4E89", "#1D4E89"),
         CLARO("claro", "Claro", "#FFFFFF", "#1F2937", "#1D4E89", "#1D4E89"),
@@ -68,7 +66,7 @@ public class LecturaControlador {
 
         /**
          * @param codigo código guardado en la base de datos
-         * @return el tema correspondiente, o {@link #AZUL} si no se reconoce
+         * @return el tema correspondiente, o AZUL si no se reconoce
          */
         public static Tema desdeCodigo(String codigo) {
             for (Tema t : values()) {
@@ -112,12 +110,14 @@ public class LecturaControlador {
     /**
      * Resultado de abrir un material.
      *
-     * @param material        material con su contenido, o {@code null} si no se pudo abrir
+     * @param material material con su contenido, o null si no se pudo abrir
      * @param posicionInicial carácter desde donde se debe mostrar
-     * @param aviso           mensaje para el estudiante, o {@code null} si no hay nada que avisar
+     * @param aviso mensaje para el estudiante, o null si no hay nada que avisar
      */
     public record Apertura(Material material, int posicionInicial, String aviso) {
-        /** @return {@code true} si el material se puede mostrar. */
+        /**
+         * @return true si el material se puede mostrar
+         */
         public boolean exitosa() {
             return material != null;
         }
@@ -127,7 +127,7 @@ public class LecturaControlador {
      * Resultado de cambiar el tamaño de letra.
      *
      * @param tamanio nuevo tamaño (igual al anterior si no se pudo cambiar)
-     * @param aviso   mensaje si se llegó a un límite, o {@code null}
+     * @param aviso mensaje si se llegó a un límite, o null
      */
     public record AjusteTamanio(int tamanio, String aviso) {
     }
@@ -147,8 +147,7 @@ public class LecturaControlador {
     }
 
     /**
-     * Abre un material para el estudiante: trae su contenido, calcula dónde retomar la lectura
-     * y lo registra en el historial.
+     * Abre un material para el estudiante.
      *
      * @param idMaterial material a abrir
      * @return resultado de la apertura (con aviso si hubo algún problema)
@@ -187,12 +186,11 @@ public class LecturaControlador {
     /**
      * Decide desde qué carácter retomar la lectura (RF-09).
      *
-     * @param posicionGuardada   posición guardada la última vez
-     * @param longitudContenido  longitud actual del texto
+     * @param posicionGuardada posición guardada la última vez
+     * @param longitudContenido longitud actual del texto
      * @param fechaUltimaLectura última vez que el estudiante lo leyó
-     * @param fechaPublicacion   fecha de la última versión del material
-     * @return la posición desde donde retomar, o {@code -1} si el punto guardado ya no existe
-     * (el material cambió) y se debe abrir desde el inicio avisando al estudiante
+     * @param fechaPublicacion fecha de la última versión del material
+     * @return la posición desde donde retomar, o -1 si el material cambió
      */
     public static int calcularPosicionInicial(int posicionGuardada, int longitudContenido,
                                               LocalDateTime fechaUltimaLectura, LocalDateTime fechaPublicacion) {
@@ -212,7 +210,7 @@ public class LecturaControlador {
      * Guarda el punto donde va la lectura (RF-09, RNF-05).
      *
      * @param idMaterial material
-     * @param posicion   carácter actual
+     * @param posicion carácter actual
      * @throws SQLException si no se pudo guardar
      */
     public void guardarProgreso(int idMaterial, int posicion) throws SQLException {
@@ -222,8 +220,8 @@ public class LecturaControlador {
     /**
      * Convierte la posición del scroll (0 a 1) en el carácter del texto.
      *
-     * @param fraccion  posición vertical del scroll entre 0 y 1
-     * @param longitud  longitud del texto
+     * @param fraccion posición vertical del scroll entre 0 y 1
+     * @param longitud longitud del texto
      * @return carácter aproximado donde va la lectura
      */
     public static int fraccionAPosicion(double fraccion, int longitud) {
@@ -290,7 +288,7 @@ public class LecturaControlador {
      * Guarda el tamaño de letra y el tema para que se mantengan en todos los materiales (RF-06, RF-07).
      *
      * @param tamanio tamaño de letra
-     * @param tema    tema de color
+     * @param tema tema de color
      * @throws SQLException si no se pudo guardar
      */
     public void guardarPreferencias(int tamanio, Tema tema) throws SQLException {
@@ -303,13 +301,17 @@ public class LecturaControlador {
         u.setTemaColor(tema.getCodigo());
     }
 
-    /** @return tamaño de letra guardado del estudiante (mínimo 16 por RNF-03). */
+    /**
+     * @return tamaño de letra guardado del estudiante (mínimo 16 por RNF-03)
+     */
     public int tamanioActual() {
         int t = SesionActual.getUsuario().getTamanioLetra();
         return Validador.esTamanioLetraValido(t) ? t : Usuario.TAMANIO_LETRA_POR_DEFECTO;
     }
 
-    /** @return tema de color guardado del estudiante. */
+    /**
+     * @return tema de color guardado del estudiante
+     */
     public Tema temaActual() {
         return Tema.desdeCodigo(SesionActual.getUsuario().getTemaColor());
     }

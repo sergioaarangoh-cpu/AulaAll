@@ -25,7 +25,12 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Pruebas de la lógica de los controladores que no necesita base de datos. */
+/**
+ * Pruebas de la lógica de los controladores que no necesita base de datos.
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version
+ */
 class ControladoresTest {
 
     @TempDir
@@ -36,8 +41,6 @@ class ControladoresTest {
         SesionActual.cerrar();
     }
 
-    // ---------------- Catálogo (RF-02, RF-03, RF-04) ----------------
-
     @Test
     void mensajesDeCatalogoVacio() {
         assertEquals("Aún no hay material disponible", CatalogoControlador.mensajeSinResultados(false, false, 0));
@@ -45,8 +48,6 @@ class ControladoresTest {
         assertEquals("No se encontraron resultados", CatalogoControlador.mensajeSinResultados(true, false, 5));
         assertEquals("No se encontraron resultados", CatalogoControlador.mensajeSinResultados(true, true, 5));
     }
-
-    // ---------------- Lectura (RF-06, RF-07, RF-09) ----------------
 
     @Test
     void noSePuedeAgrandarMasDelMaximo() {
@@ -82,9 +83,7 @@ class ControladoresTest {
     void siElMaterialCambioSeAbreDesdeElInicio() {
         LocalDateTime leido = LocalDateTime.of(2026, 11, 2, 8, 0);
         LocalDateTime editado = LocalDateTime.of(2026, 11, 3, 8, 0);
-        // El texto es ahora más corto que la posición guardada.
         assertEquals(-1, LecturaControlador.calcularPosicionInicial(900, 400, leido, leido.minusDays(1)));
-        // El docente reemplazó el contenido después de la última lectura.
         assertEquals(-1, LecturaControlador.calcularPosicionInicial(100, 400, leido, editado));
     }
 
@@ -108,8 +107,6 @@ class ControladoresTest {
         }
     }
 
-    // ---------------- Favoritos e historial (RF-08, RF-10) ----------------
-
     @Test
     void describeLaFechaDeLaUltimaLectura() {
         LocalDate hoy = LocalDate.of(2026, 11, 14);
@@ -120,8 +117,6 @@ class ControladoresTest {
         assertEquals("Leído el 23 de octubre · 09:00",
                 FavoritosControlador.describirFechaLectura(LocalDateTime.of(2026, 10, 23, 9, 0), hoy));
     }
-
-    // ---------------- Docente (RF-11, RF-12, RF-13) ----------------
 
     @Test
     void formularioSinAreaNoSeDejaGuardar() throws IOException {
@@ -174,7 +169,6 @@ class ControladoresTest {
         assertFalse(controlador.puedeModificar(ajeno));
     }
 
-    // Contraste WCAG 2.1 entre dos colores #RRGGBB.
     private static double contraste(String a, String b) {
         double la = luminancia(a);
         double lb = luminancia(b);

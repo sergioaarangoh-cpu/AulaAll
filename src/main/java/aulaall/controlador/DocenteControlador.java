@@ -19,8 +19,10 @@ import java.sql.SQLException;
 import java.util.List;
 
 /**
- * Lógica de la gestión de material del docente: subir material con su área (RF-11, RF-12),
- * editarlo (RF-13) y eliminarlo (RF-14), siempre que sea de su autoría.
+ * Lógica de la gestión de material del docente.
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.3
  */
 public class DocenteControlador {
 
@@ -28,7 +30,7 @@ public class DocenteControlador {
     public static final String MSG_SOLO_PROPIOS = "Sólo puedes modificar tus propios materiales";
     /** Caso de fallo de RF-12. */
     public static final String MSG_SELECCIONA_AREA = "Selecciona un área";
-    /** Máximo de bytes que caben en una columna TEXT de MySQL. */
+    /** Máximo de bites que caben en una columna TEXT de MySQL. */
     public static final int MAXIMO_BYTES_TEXT = 65_535;
 
     private final MaterialDAO materialDAO;
@@ -44,14 +46,16 @@ public class DocenteControlador {
     }
 
     /**
-     * Errores del formulario de material, uno por campo ({@code null} si el campo está bien).
+     * Errores del formulario de material, uno por campo (null si el campo está bien).
      *
-     * @param titulo  error del título
-     * @param area    error del área
+     * @param titulo error del título
+     * @param area error del área
      * @param archivo error del archivo
      */
     public record ErroresFormulario(String titulo, String area, String archivo) {
-        /** @return {@code true} si algún campo tiene error. */
+        /**
+         * @return true si algún campo tiene error
+         */
         public boolean hayErrores() {
             return titulo != null || area != null || archivo != null;
         }
@@ -60,7 +64,7 @@ public class DocenteControlador {
     /**
      * Archivo leído y listo para publicar.
      *
-     * @param contenido      texto del archivo
+     * @param contenido texto del archivo
      * @param tiempoEstimado minutos estimados de lectura
      */
     public record ArchivoLeido(String contenido, int tiempoEstimado) {
@@ -92,7 +96,7 @@ public class DocenteControlador {
 
     /**
      * @param material material a revisar
-     * @return {@code true} si el docente con sesión iniciada es su autor
+     * @return true si el docente con sesión iniciada es su autor
      */
     public boolean puedeModificar(Material material) {
         return material != null && SesionActual.haySesion() && material.perteneceA(idDocente());
@@ -101,10 +105,10 @@ public class DocenteControlador {
     /**
      * Valida los campos del formulario (RF-11, RF-12).
      *
-     * @param titulo     título escrito
-     * @param area       área elegida
-     * @param archivo    archivo elegido (puede ser {@code null} al editar)
-     * @param esEdicion  {@code true} si se está editando: entonces el archivo es opcional
+     * @param titulo título escrito
+     * @param area área elegida
+     * @param archivo archivo elegido (puede ser null al editar)
+     * @param esEdicion true si se está editando
      * @return errores por campo
      */
     public ErroresFormulario validar(String titulo, Area area, File archivo, boolean esEdicion) {
@@ -115,8 +119,7 @@ public class DocenteControlador {
     }
 
     /**
-     * Lee el archivo de texto del material. Intenta UTF-8 y, si el archivo fue guardado
-     * con la codificación clásica de Windows, usa windows-1252.
+     * Lee el archivo de texto del material.
      *
      * @param archivo archivo ya validado
      * @return contenido y tiempo estimado de lectura
@@ -146,8 +149,8 @@ public class DocenteControlador {
     /**
      * Publica un material nuevo en el catálogo (RF-11, RF-12).
      *
-     * @param titulo    título
-     * @param area      área obligatoria
+     * @param titulo título
+     * @param area área obligatoria
      * @param contenido texto del material
      * @param tiempoMin minutos estimados de lectura (mayor a 0)
      * @return material publicado con su id
@@ -165,12 +168,12 @@ public class DocenteControlador {
     /**
      * Actualiza un material propio (RF-13).
      *
-     * @param original       material a editar
-     * @param titulo         nuevo título
-     * @param area           nueva área
-     * @param contenidoNuevo nuevo contenido, o {@code null} para conservar el actual
-     * @param tiempoMin      minutos estimados de lectura
-     * @return {@code true} si se actualizó; {@code false} si no es del docente o ya no existe
+     * @param original material a editar
+     * @param titulo nuevo título
+     * @param area nueva área
+     * @param contenidoNuevo nuevo contenido, o null para conservar el actual
+     * @param tiempoMin minutos estimados de lectura
+     * @return true si se actualizó
      * @throws SQLException si falla la actualización
      */
     public boolean actualizar(Material original, String titulo, Area area, String contenidoNuevo, int tiempoMin)
@@ -187,7 +190,7 @@ public class DocenteControlador {
      * Elimina un material propio del catálogo para todos (RF-14).
      *
      * @param material material a eliminar
-     * @return {@code true} si se eliminó; {@code false} si no es del docente o ya no existe
+     * @return true si se eliminó
      * @throws SQLException si falla el borrado
      */
     public boolean eliminar(Material material) throws SQLException {
@@ -200,9 +203,7 @@ public class DocenteControlador {
     /**
      * Elimina un material recién publicado cuando la carga se canceló (por ejemplo, al cerrar sesión).
      *
-     * No depende de la sesión, porque puede ejecutarse justo después de cerrarla.
-     *
-     * @param publicado material devuelto por {@link #publicar}
+     * @param publicado material devuelto por publicar
      * @throws SQLException si falla el borrado
      */
     public void deshacerPublicacion(Material publicado) throws SQLException {

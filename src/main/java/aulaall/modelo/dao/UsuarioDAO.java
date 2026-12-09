@@ -11,8 +11,10 @@ import java.sql.Statement;
 import java.sql.Timestamp;
 
 /**
- * Consultas y registro de usuarios (RF-01, RNF-02) y guardado de sus
- * preferencias de lectura (RF-06, RF-07).
+ * Consultas y registro de usuarios (RF-01, RNF-02) y guardado de sus preferencias de lectura RF-06, RF-07
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.0
  */
 public class UsuarioDAO {
 
@@ -25,7 +27,7 @@ public class UsuarioDAO {
      * Busca un usuario por su correo institucional.
      *
      * @param email correo del usuario
-     * @return el usuario con su hash y rol, o {@code null} si no existe
+     * @return el usuario con su hash y rol, o null si no existe
      * @throws SQLException si falla la consulta
      */
     public Usuario buscarPorEmail(String email) throws SQLException {
@@ -43,7 +45,7 @@ public class UsuarioDAO {
      * Devuelve el hash de la contraseña guardado para un correo.
      *
      * @param correo correo del usuario
-     * @return hash BCrypt o {@code null} si el correo no está registrado
+     * @return hash BCrypt o null si el correo no está registrado
      * @throws SQLException si falla la consulta
      */
     public String obtenerHashPorCorreo(String correo) throws SQLException {
@@ -55,7 +57,7 @@ public class UsuarioDAO {
      * Indica si ya hay un usuario con ese correo.
      *
      * @param email correo a verificar
-     * @return {@code true} si ya está registrado
+     * @return true si ya está registrado
      * @throws SQLException si falla la consulta
      */
     public boolean existeEmail(String email) throws SQLException {
@@ -70,12 +72,12 @@ public class UsuarioDAO {
     }
 
     /**
-     * Registra un usuario nuevo. La contraseña ya debe venir cifrada (hash), nunca en texto plano.
+     * Registra un usuario nuevo.
      *
-     * @param nombre          nombre completo
-     * @param email           correo institucional
+     * @param nombre nombre completo
+     * @param email correo institucional
      * @param contraseniaHash hash BCrypt de la contraseña
-     * @param nombreRol       {@link Rol#ESTUDIANTE} o {@link Rol#DOCENTE}
+     * @param nombreRol Rol.ESTUDIANTE o Rol.DOCENTE
      * @return id generado para el usuario
      * @throws SQLException si el correo ya existe o falla la inserción
      */
@@ -99,12 +101,11 @@ public class UsuarioDAO {
     }
 
     /**
-     * Guarda el tamaño de letra y el tema de color elegidos por el estudiante,
-     * para que se mantengan al reabrir cualquier material (RF-06, RF-07).
+     * Guarda el tamaño de letra y el tema de color del estudiante (RF-06, RF-07).
      *
-     * @param idUsuario    usuario
+     * @param idUsuario usuario
      * @param tamanioLetra tamaño en píxeles
-     * @param temaColor    código del tema (azul, claro, oscuro, sepia)
+     * @param temaColor código del tema (azul, claro, oscuro, sepia)
      * @throws SQLException si falla la actualización
      */
     public void actualizarPreferencias(int idUsuario, int tamanioLetra, String temaColor) throws SQLException {

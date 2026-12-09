@@ -24,12 +24,9 @@ import java.sql.SQLException;
 
 /**
  * Controlador de la pantalla de inicio de sesión (login-view.fxml).
- * <ul>
- *     <li>RF-01: entrar con correo institucional y contraseña; si son incorrectos se muestra
- *     "Usuario o contraseña incorrectos" sin cambiar de pantalla.</li>
- *     <li>RNF-02: las contraseñas se verifican contra el hash BCrypt y deben tener mínimo 8 caracteres.</li>
- *     <li>Registro de estudiantes nuevos con la contraseña cifrada.</li>
- * </ul>
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.1
  */
 public class LoginControlador {
 
@@ -57,7 +54,6 @@ public class LoginControlador {
     @FXML
     private void initialize() {
         ocultarMensaje();
-        // Al escribir de nuevo, el mensaje de error desaparece.
         txtCorreo.textProperty().addListener((obs, a, b) -> ocultarMensaje());
         txtPassword.textProperty().addListener((obs, a, b) -> ocultarMensaje());
     }
@@ -79,7 +75,6 @@ public class LoginControlador {
         try {
             Usuario usuario = autenticar(correo, password);
             if (usuario == null) {
-                // Primero se limpia la contraseña (eso oculta mensajes anteriores) y luego se muestra el error.
                 txtPassword.clear();
                 txtPassword.requestFocus();
                 mostrarAlerta(MSG_CREDENCIALES_INCORRECTAS);
@@ -100,9 +95,9 @@ public class LoginControlador {
     /**
      * Verifica el correo y la contraseña contra la base de datos.
      *
-     * @param correo   correo institucional
+     * @param correo correo institucional
      * @param password contraseña escrita
-     * @return el usuario autenticado, o {@code null} si las credenciales son incorrectas
+     * @return el usuario autenticado, o null si las credenciales son incorrectas
      * @throws SQLException si no hay conexión con la base de datos
      */
     public Usuario autenticar(String correo, String password) throws SQLException {
@@ -116,11 +111,11 @@ public class LoginControlador {
     /**
      * Registra una cuenta de estudiante con la contraseña cifrada (RNF-02).
      *
-     * @param nombre       nombre completo
-     * @param correo       correo institucional
-     * @param contrasenia  contraseña
+     * @param nombre nombre completo
+     * @param correo correo institucional
+     * @param contrasenia contraseña
      * @param confirmacion confirmación de la contraseña
-     * @return mensaje de error, o {@code null} si se registró
+     * @return mensaje de error, o null si se registró
      * @throws SQLException si falla la base de datos
      */
     public String registrar(String nombre, String correo, String contrasenia, String confirmacion) throws SQLException {
@@ -183,7 +178,6 @@ public class LoginControlador {
         Button botonCrear = (Button) dialogo.getDialogPane().lookupButton(crear);
         botonCrear.getStyleClass().add("boton-primario");
 
-        // Se valida antes de cerrar el diálogo; si hay error, el diálogo sigue abierto.
         botonCrear.addEventFilter(ActionEvent.ACTION, ev -> {
             try {
                 String mensaje = registrar(nombre.getText(), correo.getText(), clave.getText(), confirmar.getText());
@@ -199,7 +193,6 @@ public class LoginControlador {
                 error.setVisible(true);
                 ev.consume();
             }
-            // El mensaje de error agrega una línea: se ajusta la ventana para que los botones no queden cortados.
             if (ev.isConsumed()) {
                 dialogo.getDialogPane().getScene().getWindow().sizeToScene();
             }

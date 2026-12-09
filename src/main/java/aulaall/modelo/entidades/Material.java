@@ -3,10 +3,10 @@ package aulaall.modelo.entidades;
 import java.time.LocalDateTime;
 
 /**
- * Material de estudio corto subido por un docente. Corresponde a la tabla {@code material}.
- * <p>
- * En las consultas del catálogo el {@code contenido} no se carga (para que la lista abra
- * rápido, RNF-01); sólo se trae completo al abrir el material en modo lectura.
+ * Material de estudio corto subido por un docente.
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.4
  */
 public class Material {
 
@@ -35,13 +35,15 @@ public class Material {
      * Indica si el material fue subido por el usuario dado (RF-13, RF-14).
      *
      * @param idUsuario id del usuario que intenta editar o eliminar
-     * @return {@code true} si es su autor
+     * @return true si es su autor
      */
     public boolean perteneceA(int idUsuario) {
         return idDocente == idUsuario;
     }
 
-    /** @return nombre del área o cadena vacía si no tiene. */
+    /**
+     * @return nombre del área o cadena vacía si no tiene
+     */
     public String getNombreArea() {
         return area == null ? "" : area.getNombre();
     }

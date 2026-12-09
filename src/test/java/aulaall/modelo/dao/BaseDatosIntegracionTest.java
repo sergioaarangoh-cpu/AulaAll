@@ -28,9 +28,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 /**
- * Pruebas funcionales contra la base de datos real (casos de éxito y de fallo de los RF).
- * Sólo se ejecutan si hay conexión con MySQL y existen áreas (scripts de src/main/resources/sql);
- * si no, se omiten. Crean sus propios usuarios y materiales y los borran al terminar.
+ * Pruebas funcionales contra la base de datos real (casos de éxito y de fallo de los RF)
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version
  */
 class BaseDatosIntegracionTest {
 
@@ -122,7 +123,6 @@ class BaseDatosIntegracionTest {
         CatalogoControlador.ResultadoCatalogo sinResultados = catalogo.consultar("qwertyuiopasdfghjklñ", null);
         assertTrue(sinResultados.estaVacio());
         assertEquals(CatalogoControlador.MSG_SIN_RESULTADOS, sinResultados.mensajeVacio());
-        // Los comodines de LIKE se buscan literalmente.
         assertTrue(materiales.buscar("%_%_%" + SUFIJO, null).isEmpty());
     }
 
@@ -141,7 +141,6 @@ class BaseDatosIntegracionTest {
         lecturas.guardarProgreso(idEstudiante, material.getIdMaterial(), 120);
         Lectura l = lecturas.obtener(idEstudiante, material.getIdMaterial());
         assertEquals(120, l.getPosicion());
-        // Abrirlo de nuevo no borra la posición.
         lecturas.registrarApertura(idEstudiante, material.getIdMaterial());
         assertEquals(120, lecturas.obtener(idEstudiante, material.getIdMaterial()).getPosicion());
         assertFalse(lecturas.historial(idEstudiante).isEmpty());

@@ -1,36 +1,36 @@
 package aulaall.controlador;
-
 import aulaall.modelo.dao.AreaDAO;
 import aulaall.modelo.dao.FavoritoDAO;
 import aulaall.modelo.dao.MaterialDAO;
 import aulaall.modelo.entidades.Area;
 import aulaall.modelo.entidades.Material;
 import aulaall.util.SesionActual;
-
 import java.sql.SQLException;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
 /**
- * Lógica del catálogo del estudiante: listar material (RF-03), filtrar por área (RF-02)
- * y buscar por título o palabra clave (RF-04).
+ * Lógica del catálogo del estudiante.
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.0
  */
 public class CatalogoControlador {
 
-    /** Caso de fallo de RF-03: no hay material cargado. */
+    /** Caso de fallo de RF-03. */
     public static final String MSG_SIN_MATERIAL = "Aún no hay material disponible";
-    /** Caso de fallo de RF-02: el área elegida no tiene material. */
-    public static final String MSG_SIN_MATERIAL_AREA = "Aún no hay material disponible de esta área";
-    /** Caso de fallo de RF-04: la búsqueda no tiene resultados. */
+    /** Caso de fallo de RF-02. */
+    public static final String MSG_SIN_MATERIAL_AREA= "Aún no hay material disponible de esta área";
+    /** Caso de fallo de RF-04. */
     public static final String MSG_SIN_RESULTADOS = "No se encontraron resultados";
 
     private final MaterialDAO materialDAO;
     private final AreaDAO areaDAO;
     private final FavoritoDAO favoritoDAO;
 
-    public CatalogoControlador() {
-        this(new MaterialDAO(), new AreaDAO(), new FavoritoDAO());
+    public CatalogoControlador(){
+        this(new MaterialDAO(),new AreaDAO(), new FavoritoDAO());
     }
 
     public CatalogoControlador(MaterialDAO materialDAO, AreaDAO areaDAO, FavoritoDAO favoritoDAO) {
@@ -42,11 +42,13 @@ public class CatalogoControlador {
     /**
      * Resultado de consultar el catálogo.
      *
-     * @param materiales   materiales a mostrar
-     * @param mensajeVacio mensaje a mostrar si la lista está vacía, o {@code null} si hay resultados
+     * @param materiales materiales a mostrar
+     * @param mensajeVacio mensaje a mostrar si la lista está vacía, o null si hay resultados
      */
     public record ResultadoCatalogo(List<Material> materiales, String mensajeVacio) {
-        /** @return {@code true} si no hay nada que mostrar. */
+        /**
+         * @return true si no hay nada que mostrar
+         */
         public boolean estaVacio() {
             return materiales.isEmpty();
         }
@@ -63,8 +65,8 @@ public class CatalogoControlador {
     /**
      * Consulta el catálogo aplicando la búsqueda y el filtro de área.
      *
-     * @param texto texto de búsqueda (puede ser vacío o {@code null})
-     * @param area  área elegida, o {@code null} para todas
+     * @param texto texto de búsqueda (puede ser vacío o null)
+     * @param area área elegida, o null para todas
      * @return materiales y, si no hay ninguno, el mensaje correspondiente
      * @throws SQLException si falla la consulta
      */
@@ -82,9 +84,9 @@ public class CatalogoControlador {
     /**
      * Decide qué mensaje mostrar cuando la consulta no devuelve material.
      *
-     * @param hayTexto         si el estudiante escribió una búsqueda
-     * @param hayArea          si el estudiante eligió un área
-     * @param totalMateriales  cuántos materiales hay en todo el catálogo
+     * @param hayTexto si el estudiante escribió una búsqueda
+     * @param hayArea si el estudiante eligió un área
+     * @param totalMateriales cuántos materiales hay en todo el catálogo
      * @return mensaje para el estudiante
      */
     public static String mensajeSinResultados(boolean hayTexto, boolean hayArea, int totalMateriales) {

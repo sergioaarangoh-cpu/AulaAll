@@ -30,19 +30,14 @@ import java.io.IOException;
 import java.sql.SQLException;
 
 /**
- * Formulario "Subir o editar material" del docente.
- * <ul>
- *     <li>RF-11: el archivo debe tener formato y tamaño permitidos; si no, se rechaza
- *     indicando el problema y, si es por tamaño, el límite.</li>
- *     <li>RF-12: el área es obligatoria; si falta, no deja guardar y pide elegirla.</li>
- *     <li>RF-13: al editar, el archivo es opcional (sólo si se quiere reemplazar el contenido).</li>
- *     <li>RF-15: mientras se sube, cerrar sesión pide confirmación porque se perdería la carga.</li>
- * </ul>
+ * Formulario "Subir o editar material" del docente
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.3
  */
 public class FormularioMaterial {
 
     private final DocenteControlador controlador = new DocenteControlador();
-    /** Material a editar, o {@code null} si se está subiendo uno nuevo. */
     private final Material original;
 
     private TextField campoTitulo;
@@ -61,7 +56,7 @@ public class FormularioMaterial {
     private DocenteControlador.ArchivoLeido archivoLeido;
 
     /**
-     * @param material material a editar, o {@code null} para subir uno nuevo
+     * @param material material a editar, o null para subir uno nuevo
      */
     public FormularioMaterial(Material material) {
         this.original = material;
@@ -83,14 +78,12 @@ public class FormularioMaterial {
         Label nota = new Label("Los campos con * son obligatorios.");
         nota.getStyleClass().add("subtitulo");
 
-        // Título
         campoTitulo = new TextField(esEdicion ? original.getTitulo() : "");
         campoTitulo.setPromptText("Ej: Límites y continuidad");
         campoTitulo.getStyleClass().add("campo");
         errorTitulo = Componentes.etiquetaError();
         VBox cajaTitulo = new VBox(6, Componentes.etiquetaCampo("Título *"), campoTitulo, errorTitulo);
 
-        // Área (RF-12)
         comboArea = new ComboBox<>();
         comboArea.setPromptText("Seleccionar área");
         comboArea.getStyleClass().add("campo");
@@ -106,7 +99,6 @@ public class FormularioMaterial {
         errorArea = Componentes.etiquetaError();
         VBox cajaArea = new VBox(6, Componentes.etiquetaCampo("Área *"), comboArea, errorArea);
 
-        // Archivo (RF-11)
         Button elegir = Componentes.boton("Elegir archivo", null, "boton-secundario");
         elegir.setOnAction(e -> elegirArchivo());
         nombreArchivo = new Label(esEdicion ? "Se conserva el contenido actual" : "Ningún archivo seleccionado");
@@ -122,7 +114,6 @@ public class FormularioMaterial {
         VBox cajaArchivo = new VBox(6, Componentes.etiquetaCampo(esEdicion ? "Archivo" : "Archivo *"),
                 filaArchivo, ayudaArchivo, errorArchivo);
 
-        // Tiempo de lectura
         spinnerTiempo = new Spinner<>(1, 600, esEdicion ? Math.max(1, original.getTiempoLecturaMin()) : 1);
         spinnerTiempo.setEditable(true);
         spinnerTiempo.setPrefWidth(120);
@@ -143,7 +134,6 @@ public class FormularioMaterial {
         grid.add(cajaArchivo, 0, 1, 2, 1);
         grid.add(cajaTiempo, 0, 2);
 
-        // Botones
         indicador = new ProgressIndicator();
         indicador.setPrefSize(28, 28);
         indicador.setVisible(false);
@@ -177,13 +167,11 @@ public class FormularioMaterial {
         raiz.setBottom(Componentes.pie("Espacio docente"));
         raiz.getStyleClass().add("raiz");
 
-        // Al corregir un campo, su error desaparece.
         campoTitulo.textProperty().addListener((o, a, b) -> marcarError(campoTitulo, errorTitulo, null));
         comboArea.valueProperty().addListener((o, a, b) -> marcarError(comboArea, errorArea, null));
         return raiz;
     }
 
-    /** Abre el selector de archivos y valida formato y tamaño de inmediato (RF-11). */
     private void elegirArchivo() {
         FileChooser selector = new FileChooser();
         selector.setTitle("Elegir archivo de material");
@@ -210,7 +198,6 @@ public class FormularioMaterial {
         marcarError(null, errorArchivo, error);
     }
 
-    /** Valida el formulario y, si todo está bien, publica o actualiza el material en segundo plano. */
     private void guardar() {
         boolean esEdicion = original != null;
         DocenteControlador.ErroresFormulario errores =
@@ -242,7 +229,6 @@ public class FormularioMaterial {
                 }
                 Material publicado = controlador.publicar(titulo, area, contenido, tiempo);
                 if (isCancelled()) {
-                    // Se canceló mientras se guardaba (por ejemplo, al cerrar sesión): se deshace.
                     controlador.deshacerPublicacion(publicado);
                     return false;
                 }

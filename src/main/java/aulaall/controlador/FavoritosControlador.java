@@ -15,14 +15,17 @@ import java.util.Locale;
 
 /**
  * Lógica de favoritos (RF-08) y del historial de lectura (RF-10) del estudiante.
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 2.0
  */
 public class FavoritosControlador {
 
-    /** Caso de fallo de RF-08: el material ya estaba guardado. */
+    /** Caso de fallo de RF-08. */
     public static final String MSG_YA_EN_FAVORITOS = "Este material ya estaba guardado en tus favoritos. No se duplicó.";
     /** Lista de favoritos vacía. */
     public static final String MSG_SIN_FAVORITOS = "Aún no tienes materiales en favoritos";
-    /** Caso de fallo de RF-10: el estudiante no ha leído nada. */
+    /** Caso de fallo de RF-10. */
     public static final String MSG_SIN_HISTORIAL = "Aún no has leído nada";
 
     private static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern("HH:mm");
@@ -45,7 +48,7 @@ public class FavoritosControlador {
      * Guarda un material en favoritos.
      *
      * @param idMaterial material a guardar
-     * @return {@code true} si se guardó; {@code false} si ya estaba (no se duplica)
+     * @return true si se guardó
      * @throws SQLException si falla el guardado
      */
     public boolean guardar(int idMaterial) throws SQLException {
@@ -56,7 +59,7 @@ public class FavoritosControlador {
      * Quita un material de favoritos.
      *
      * @param idMaterial material a quitar
-     * @return {@code true} si se quitó
+     * @return true si se quitó
      * @throws SQLException si falla el borrado
      */
     public boolean quitar(int idMaterial) throws SQLException {
@@ -65,7 +68,7 @@ public class FavoritosControlador {
 
     /**
      * @param idMaterial material
-     * @return {@code true} si está en favoritos del estudiante
+     * @return true si está en favoritos del estudiante
      * @throws SQLException si falla la consulta
      */
     public boolean esFavorito(int idMaterial) throws SQLException {
@@ -89,11 +92,10 @@ public class FavoritosControlador {
     }
 
     /**
-     * Texto amigable de la última lectura: "Leído hoy · 10:30", "Leído ayer · 16:15"
-     * o "Leído el 23 de octubre · 09:00".
+     * Texto amigable de la última lectura.
      *
      * @param fecha fecha de la última lectura
-     * @param hoy   fecha actual
+     * @param hoy fecha actual
      * @return descripción para la tarjeta del historial
      */
     public static String describirFechaLectura(LocalDateTime fecha, LocalDate hoy) {

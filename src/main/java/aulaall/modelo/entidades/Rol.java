@@ -3,8 +3,10 @@ package aulaall.modelo.entidades;
 import java.util.Objects;
 
 /**
- * Rol de un usuario dentro de AulaAll. Sólo existen dos: estudiante y docente.
- * Corresponde a la tabla {@code rol}.
+ * Rol de un usuario dentro de AulaAll.
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.4
  */
 public class Rol {
 
@@ -24,12 +26,16 @@ public class Rol {
         this.nombre = nombre;
     }
 
-    /** @return {@code true} si el rol es docente. */
+    /**
+     * @return true si el rol es docente
+     */
     public boolean esDocente() {
         return DOCENTE.equalsIgnoreCase(nombre);
     }
 
-    /** @return {@code true} si el rol es estudiante. */
+    /**
+     * @return true si el rol es estudiante
+     */
     public boolean esEstudiante() {
         return ESTUDIANTE.equalsIgnoreCase(nombre);
     }

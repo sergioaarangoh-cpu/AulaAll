@@ -1,15 +1,3 @@
--- =====================================================================
--- AulaAll - Datos de prueba
--- Ejecutar después de 01_crear_tablas.sql:  mysql -u root -p < 02_datos_prueba.sql
---
--- Usuarios de prueba (todos con la contraseña de prueba: AulaAll2026)
---   Estudiante: estudiante@autonoma.edu.co
---   Estudiante: lectora@autonoma.edu.co
---   Docente:    docente@autonoma.edu.co
---   Docente:    docente2@autonoma.edu.co
--- Las contraseñas se guardan como hash BCrypt, nunca en texto plano (RNF-02).
--- =====================================================================
-
 USE aulaall;
 
 INSERT INTO rol (nombre) VALUES ('estudiante'), ('docente');
@@ -28,11 +16,10 @@ INSERT INTO usuario (nombre, email, contrasenia_hash, id_rol) VALUES
      '$2a$10$rSYh6KDD.rYJ1JPBSsFIneBcqB/wDDg0oxzCSvalYdni6dff1v/FK',
      (SELECT id_rol FROM rol WHERE nombre = 'docente'));
 
--- "Diseño de modas" se deja sin material para probar el caso de fallo de RF-02.
 INSERT INTO area (nombre) VALUES
     ('Negocios'), ('Ingeniería'), ('Salud'), ('Ciencias básicas'), ('Diseño de modas');
 
-SET @docente  = (SELECT id_usuario FROM usuario WHERE email = 'docente@autonoma.edu.co');
+SET @docente = (SELECT id_usuario FROM usuario WHERE email = 'docente@autonoma.edu.co');
 SET @docente2 = (SELECT id_usuario FROM usuario WHERE email = 'docente2@autonoma.edu.co');
 
 INSERT INTO material (titulo, contenido, tiempo_lectura_min, id_area, id_docente, fecha_publicacion) VALUES

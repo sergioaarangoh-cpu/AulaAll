@@ -11,6 +11,9 @@ import java.util.List;
 
 /**
  * Consultas de las áreas o categorías de material (RF-02, RF-12).
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.0
  */
 public class AreaDAO {
 
@@ -37,7 +40,7 @@ public class AreaDAO {
      * Busca un área por su id.
      *
      * @param idArea id del área
-     * @return el área o {@code null} si no existe
+     * @return el área o null si no existe
      * @throws SQLException si falla la consulta
      */
     public Area buscarPorId(int idArea) throws SQLException {

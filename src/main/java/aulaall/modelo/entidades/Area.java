@@ -2,10 +2,11 @@ package aulaall.modelo.entidades;
 
 /**
  * Área o categoría a la que pertenece un material (por ejemplo "Negocios").
- * Se usa para filtrar el catálogo (RF-02) y es obligatoria al subir material (RF-12).
- * Corresponde a la tabla {@code area}.
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.5
  */
-public class Area {
+public class Area{
 
     private int idArea;
     private String nombre;
@@ -34,7 +35,6 @@ public class Area {
         this.nombre = nombre;
     }
 
-    /** Dos áreas son iguales si tienen el mismo identificador. */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -47,7 +47,6 @@ public class Area {
         return Integer.hashCode(idArea);
     }
 
-    /** Se muestra el nombre en listas y combos de la interfaz. */
     @Override
     public String toString() {
         return nombre;

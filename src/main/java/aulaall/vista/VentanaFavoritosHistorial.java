@@ -25,12 +25,10 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Pantalla "Tus materiales" del estudiante con dos pestañas:
- * <ul>
- *     <li>Favoritos (RF-08): materiales guardados, con opción de quitarlos.</li>
- *     <li>Historial (RF-10): materiales leídos, del más reciente al más antiguo; desde aquí
- *     se retoma la lectura donde quedó (RF-09).</li>
- * </ul>
+ * Pantalla "Tus materiales" del estudiante con dos pestañas
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.0
  */
 public class VentanaFavoritosHistorial {
 
@@ -41,7 +39,7 @@ public class VentanaFavoritosHistorial {
     private Label mensajeVacio;
 
     /**
-     * @param historial {@code true} para abrir en la pestaña de historial
+     * @param historial true para abrir en la pestaña de historial
      */
     public VentanaFavoritosHistorial(boolean historial) {
         this.mostrandoHistorial = historial;

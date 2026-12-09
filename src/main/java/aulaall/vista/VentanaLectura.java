@@ -31,12 +31,10 @@ import javafx.util.Duration;
 import java.sql.SQLException;
 
 /**
- * Modo lectura sin distracciones (RF-05): sólo se muestra el texto, sin menús, anuncios
- * ni notificaciones. Una barra mínima permite volver, ajustar la letra (RF-06), cambiar
- * el tema de color (RF-07) y guardar en favoritos (RF-08).
- * <p>
- * El progreso se guarda en la base de datos mientras se lee y al salir (RF-09, RNF-05).
- * El material se carga en segundo plano mostrando un indicador de carga (RNF-01).
+ * Modo lectura sin distracciones (RF-05)
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.0
  */
 public class VentanaLectura {
 
@@ -75,7 +73,7 @@ public class VentanaLectura {
 
     /**
      * @param idMaterial material a abrir
-     * @param alVolver   acción para volver a la pantalla anterior
+     * @param alVolver acción para volver a la pantalla anterior
      */
     public VentanaLectura(int idMaterial, Runnable alVolver) {
         this.idMaterial = idMaterial;
@@ -129,7 +127,6 @@ public class VentanaLectura {
             }
         });
 
-        // Antes de salir de esta pantalla o cerrar la ventana, se guarda el progreso (RNF-05).
         AulaAllApp.setAlSalirDePantalla(this::alSalir);
         guardadoDiferido.setOnFinished(e -> guardarProgreso(false));
 
@@ -200,7 +197,6 @@ public class VentanaLectura {
         return piePagina;
     }
 
-    /** Carga el material en segundo plano para no congelar la ventana (RNF-01). */
     private void cargarMaterial() {
         long inicio = System.currentTimeMillis();
         Task<LecturaControlador.Apertura> tarea = new Task<>() {
@@ -228,7 +224,6 @@ public class VentanaLectura {
             return;
         }
         if (!apertura.exitosa()) {
-            // Caso de fallo de RF-05: se avisa y se regresa al catálogo.
             Componentes.mostrarError("Material no disponible", apertura.aviso());
             alVolver.run();
             return;
@@ -245,7 +240,6 @@ public class VentanaLectura {
         double fraccionInicial = LecturaControlador.posicionAFraccion(apertura.posicionInicial(), longitud);
         ultimaPosicionGuardada = apertura.posicionInicial();
 
-        // Se espera a que el texto tenga su tamaño final para ubicar el scroll donde quedó (RF-09).
         Platform.runLater(() -> {
             raiz.applyCss();
             raiz.layout();
@@ -273,7 +267,6 @@ public class VentanaLectura {
         botonFavorito.setDisable(!habilitar);
     }
 
-    /** Aplica el tamaño de letra y el tema actuales al texto. */
     private void aplicarEstilo() {
         String familia = AulaAllApp.isLexendDisponible() ? "Lexend" : "Segoe UI";
         texto.setStyle("-fx-font-family: \"" + familia + "\"; -fx-font-size: " + tamanio + "px; -fx-fill: "
@@ -288,7 +281,6 @@ public class VentanaLectura {
         etiquetaTamanio.setText(LecturaControlador.describirTamanio(tamanio) + " (" + tamanio + " px)");
     }
 
-    /** RF-06: cambia el tamaño de la letra y lo guarda para todos los materiales. */
     private void cambiarTamanio(int cambio) {
         LecturaControlador.AjusteTamanio ajuste = LecturaControlador.ajustarTamanio(tamanio, cambio);
         if (ajuste.aviso() != null) {
@@ -305,7 +297,6 @@ public class VentanaLectura {
         }
     }
 
-    /** RF-07: aplica el tema elegido; si falla, vuelve al tema anterior y avisa. */
     private void cambiarTema(Tema anterior, Tema nuevo) {
         try {
             tema = nuevo;
@@ -321,7 +312,6 @@ public class VentanaLectura {
         }
     }
 
-    /** RF-08: guarda el material en favoritos; si ya estaba, avisa y no lo duplica. */
     private void guardarEnFavoritos() {
         if (material == null) {
             return;
@@ -348,14 +338,12 @@ public class VentanaLectura {
         try {
             guardado = material != null && favoritos.esFavorito(material.getIdMaterial());
         } catch (SQLException ignorada) {
-            // Si no se puede consultar, se muestra como no guardado.
         }
         botonFavorito.setText(guardado ? "Guardado" : "Guardar");
         botonFavorito.setGraphic(Componentes.icono(
                 guardado ? Componentes.ICONO_CORAZON_LLENO : Componentes.ICONO_CORAZON, 20));
     }
 
-    /** Actualiza la barra de progreso y el porcentaje leído. */
     private void actualizarIndicador() {
         double alto = hoja.getBoundsInLocal().getHeight();
         double visible = scroll.getViewportBounds().getHeight();
@@ -364,11 +352,6 @@ public class VentanaLectura {
         porcentaje.setText(Math.round(fraccion * 100) + " % leído");
     }
 
-    /**
-     * Guarda la posición actual de la lectura (RF-09, RNF-05).
-     *
-     * @param alSalir si es {@code true} y falla, se avisa con un diálogo
-     */
     private void guardarProgreso(boolean alSalir) {
         if (material == null) {
             return;

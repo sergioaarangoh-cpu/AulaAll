@@ -15,6 +15,12 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/**
+ * Pruebas de las validaciones de datos.
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version
+ */
 class ValidadorTest {
 
     @TempDir

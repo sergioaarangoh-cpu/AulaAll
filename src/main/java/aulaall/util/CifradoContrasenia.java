@@ -4,11 +4,12 @@ import org.mindrot.jbcrypt.BCrypt;
 
 /**
  * Cifrado de contraseñas con BCrypt (RNF-02).
- * En la base de datos sólo se guarda el hash; la contraseña original nunca se almacena.
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.0
  */
 public final class CifradoContrasenia {
 
-    /** Costo de BCrypt: 2^10 iteraciones, buen equilibrio entre seguridad y velocidad. */
     private static final int COSTO = 10;
 
     private CifradoContrasenia() {
@@ -19,7 +20,7 @@ public final class CifradoContrasenia {
      *
      * @param contrasenia contraseña en texto plano
      * @return hash BCrypt (60 caracteres, incluye la sal)
-     * @throws IllegalArgumentException si la contraseña es {@code null}
+     * @throws IllegalArgumentException si la contraseña es null
      */
     public static String hashear(String contrasenia) {
         if (contrasenia == null) {
@@ -29,11 +30,11 @@ public final class CifradoContrasenia {
     }
 
     /**
-     * Verifica una contraseña contra el hash guardado.
+     * Verifica una contraseña contra el hash
      *
      * @param contrasenia contraseña escrita por el usuario
-     * @param hash        hash guardado en la base de datos
-     * @return {@code true} si coinciden; {@code false} si no coinciden o el hash no es válido
+     * @param hash hash guardado en la base de datos
+     * @return true si coinciden
      */
     public static boolean verificar(String contrasenia, String hash) {
         if (contrasenia == null || hash == null || hash.isBlank()) {

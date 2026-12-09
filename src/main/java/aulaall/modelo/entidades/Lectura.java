@@ -3,12 +3,10 @@ package aulaall.modelo.entidades;
 import java.time.LocalDateTime;
 
 /**
- * Progreso de lectura de un estudiante sobre un material. Corresponde a la tabla {@code lectura}.
- * <ul>
- *     <li>{@code posicion}: carácter del texto donde quedó el estudiante (RF-09).</li>
- *     <li>{@code fechaUltimaLectura}: última vez que lo abrió; ordenando por este campo
- *     se obtiene el historial (RF-10).</li>
- * </ul>
+ * Progreso de lectura de un estudiante sobre un material.
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.7
  */
 public class Lectura {
 
@@ -43,7 +41,9 @@ public class Lectura {
         this.material = material;
     }
 
-    /** @return id del material leído, o 0 si no tiene material asociado. */
+    /**
+     * @return id del material leído, o 0 si no tiene material asociado
+     */
     public int getIdMaterial() {
         return material == null ? 0 : material.getIdMaterial();
     }

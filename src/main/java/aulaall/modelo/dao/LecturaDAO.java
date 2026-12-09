@@ -14,16 +14,16 @@ import java.util.List;
 
 /**
  * Guardado del progreso de lectura (RF-09) y consulta del historial (RF-10).
- * El progreso se escribe directamente en la base de datos cada vez que cambia,
- * así no se pierde si la aplicación se cierra de forma inesperada (RNF-05).
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.2
  */
 public class LecturaDAO {
 
     /**
-     * Registra que el estudiante abrió el material: crea la fila si no existe
-     * y actualiza la fecha de última lectura (para el historial), sin tocar la posición.
+     * Registra que el estudiante abrió el material.
      *
-     * @param idUsuario  estudiante
+     * @param idUsuario estudiante
      * @param idMaterial material
      * @throws SQLException si falla la escritura
      */
@@ -42,9 +42,9 @@ public class LecturaDAO {
     /**
      * Guarda el punto donde quedó la lectura.
      *
-     * @param idUsuario  estudiante
+     * @param idUsuario estudiante
      * @param idMaterial material
-     * @param posicion   carácter del texto donde quedó (mayor o igual a 0)
+     * @param posicion carácter del texto donde quedó (mayor o igual a 0)
      * @throws SQLException si falla la escritura (por ejemplo, disco lleno)
      */
     public void guardarProgreso(int idUsuario, int idMaterial, int posicion) throws SQLException {
@@ -63,9 +63,9 @@ public class LecturaDAO {
     /**
      * Devuelve el progreso guardado de un material.
      *
-     * @param idUsuario  estudiante
+     * @param idUsuario estudiante
      * @param idMaterial material
-     * @return la lectura (sin datos del material) o {@code null} si nunca lo ha abierto
+     * @return la lectura (sin datos del material) o null si nunca lo ha abierto
      * @throws SQLException si falla la consulta
      */
     public Lectura obtener(int idUsuario, int idMaterial) throws SQLException {

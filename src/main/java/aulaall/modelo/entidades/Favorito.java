@@ -4,8 +4,9 @@ import java.time.LocalDateTime;
 
 /**
  * Material guardado por un estudiante en su sección de favoritos (RF-08).
- * Corresponde a la tabla {@code favorito}, cuya llave compuesta
- * (id_usuario, id_material) impide guardar dos veces el mismo material.
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 2.0
  */
 public class Favorito {
 
@@ -38,7 +39,9 @@ public class Favorito {
         this.material = material;
     }
 
-    /** @return id del material guardado, o 0 si no tiene material asociado. */
+    /**
+     * @return id del material guardado, o 0 si no tiene material asociado
+     */
     public int getIdMaterial() {
         return material == null ? 0 : material.getIdMaterial();
     }

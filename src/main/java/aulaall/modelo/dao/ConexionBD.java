@@ -13,16 +13,9 @@ import java.util.Properties;
 
 /**
  * Punto único de acceso a la base de datos MySQL de AulaAll.
- * <p>
- * Los datos de conexión se leen, en este orden (el último gana):
- * <ol>
- *     <li>{@code db.properties} dentro de los recursos del proyecto (valores por defecto).</li>
- *     <li>{@code aulaall-db.properties} en la carpeta desde donde se ejecuta la aplicación,
- *     útil para que cada integrante ponga su propia contraseña sin subirla al repositorio.</li>
- *     <li>Propiedades del sistema: {@code -Ddb.url=...}, {@code -Ddb.usuario=...}, {@code -Ddb.contrasenia=...}.</li>
- * </ol>
- * Cada llamada a {@link #getConexion()} entrega una conexión nueva que se debe cerrar
- * con try-with-resources.
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.0
  */
 public final class ConexionBD {
 
@@ -51,7 +44,7 @@ public final class ConexionBD {
     /**
      * Verifica que se pueda conectar con la base de datos.
      *
-     * @return {@code true} si la conexión fue exitosa
+     * @return true si la conexión fue exitosa
      */
     public static boolean probarConexion() {
         try (Connection c = getConexion()) {
@@ -61,7 +54,9 @@ public final class ConexionBD {
         }
     }
 
-    /** @return URL de conexión configurada (sin contraseña), para mensajes de error. */
+    /**
+     * @return URL de conexión configurada (sin contraseña), para mensajes de error
+     */
     public static String getUrl() {
         return getConfiguracion().getProperty("db.url");
     }

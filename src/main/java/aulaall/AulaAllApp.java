@@ -26,8 +26,10 @@ import java.util.Base64;
 import java.util.function.Supplier;
 
 /**
- * Aplicación JavaFX de AulaAll: crea la ventana, verifica el sistema operativo (RNF-04)
- * y la conexión con la base de datos, y se encarga de navegar entre pantallas.
+ * Aplicación JavaFX de AulaAll
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.1
  */
 public class AulaAllApp extends Application {
 
@@ -41,16 +43,13 @@ public class AulaAllApp extends Application {
     private static Stage escenario;
     private static Scene escena;
     private static boolean lexendDisponible;
-    /** Acción a ejecutar antes de salir de la pantalla actual (por ejemplo, guardar el progreso de lectura). */
     private static Runnable alSalirDePantalla;
-    /** Acción para cancelar una carga de archivo en curso. */
     private static Runnable cancelarCarga;
 
     @Override
     public void start(Stage stage) {
         escenario = stage;
 
-        // RNF-04: la aplicación sólo es compatible con Windows 10 y 11.
         if (!Boolean.getBoolean(PROPIEDAD_OMITIR_SO)
                 && !Validador.esSistemaOperativoCompatible(System.getProperty("os.name"))) {
             Componentes.mostrarError("Sistema no compatible",
@@ -92,10 +91,6 @@ public class AulaAllApp extends Application {
         }
     }
 
-    // ------------------------------------------------------------------
-    // Navegación
-    // ------------------------------------------------------------------
-
     /** Muestra la pantalla de inicio de sesión. */
     public static void mostrarLogin() {
         cambiarRaiz(() -> new VentanaLogin().construir(), "AulaAll - Iniciar sesión");
@@ -125,7 +120,7 @@ public class AulaAllApp extends Application {
     /**
      * Muestra la pantalla de favoritos e historial.
      *
-     * @param historial {@code true} para abrir en la pestaña de historial
+     * @param historial true para abrir en la pestaña de historial
      */
     public static void mostrarFavoritosHistorial(boolean historial) {
         cambiarRaiz(() -> new VentanaFavoritosHistorial(historial).construir(), "AulaAll - Tus materiales");
@@ -135,7 +130,7 @@ public class AulaAllApp extends Application {
      * Abre un material en modo lectura sin distracciones (RF-05).
      *
      * @param idMaterial material a abrir
-     * @param alVolver   pantalla a la que se regresa al cerrar la lectura
+     * @param alVolver pantalla a la que se regresa al cerrar la lectura
      */
     public static void mostrarLectura(int idMaterial, Runnable alVolver) {
         cambiarRaiz(() -> new VentanaLectura(idMaterial, alVolver).construir(), "AulaAll - Lectura");
@@ -149,17 +144,14 @@ public class AulaAllApp extends Application {
     /**
      * Muestra el formulario para subir o editar material.
      *
-     * @param material material a editar, o {@code null} para subir uno nuevo
+     * @param material material a editar, o null para subir uno nuevo
      */
     public static void mostrarFormularioMaterial(Material material) {
         cambiarRaiz(() -> new FormularioMaterial(material).construir(),
                 material == null ? "AulaAll - Subir material" : "AulaAll - Editar material");
     }
 
-    /**
-     * Cierra la sesión y vuelve al inicio de sesión (RF-15). Si se está subiendo un archivo,
-     * avisa que se perderá la carga y pide confirmación.
-     */
+    /** Cierra la sesión y vuelve al inicio de sesión (RF-15). */
     public static void cerrarSesion() {
         if (!confirmarSalidaConCarga()) {
             return;
@@ -181,18 +173,22 @@ public class AulaAllApp extends Application {
     /**
      * Registra cómo cancelar la carga de archivo en curso.
      *
-     * @param accion acción de cancelación, o {@code null} cuando termina la carga
+     * @param accion acción de cancelación, o null cuando termina la carga
      */
     public static void setCancelarCarga(Runnable accion) {
         cancelarCarga = accion;
     }
 
-    /** @return la ventana principal. */
+    /**
+     * @return la ventana principal
+     */
     public static Stage getEscenario() {
         return escenario;
     }
 
-    /** @return {@code true} si la fuente Lexend se cargó desde los recursos. */
+    /**
+     * @return true si la fuente Lexend se cargó desde los recursos
+     */
     public static boolean isLexendDisponible() {
         return lexendDisponible;
     }
@@ -219,10 +215,6 @@ public class AulaAllApp extends Application {
         }
     }
 
-    /**
-     * Cambia la pantalla visible. Primero se ejecuta la acción de salida de la pantalla anterior
-     * (por ejemplo, guardar el progreso) y después se construye la nueva, para que ésta vea los datos al día.
-     */
     private static void cambiarRaiz(Supplier<Parent> constructor, String titulo) {
         ejecutarSalidaDePantalla();
         escena.setRoot(constructor.get());
@@ -236,7 +228,6 @@ public class AulaAllApp extends Application {
                     lexendDisponible = true;
                 }
             } catch (Exception ignorada) {
-                // Si la fuente no está, se usa la del sistema.
             }
         }
         if (!lexendDisponible && Font.getFamilies().contains("Lexend")) {
@@ -244,7 +235,6 @@ public class AulaAllApp extends Application {
         }
     }
 
-    /** Si Lexend está disponible, se agrega una hoja de estilos que la usa en toda la aplicación. */
     private static void aplicarFuente(Scene s) {
         if (lexendDisponible) {
             String css = ".root { -fx-font-family: \"Lexend\"; }";

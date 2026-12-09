@@ -11,7 +11,6 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.Region?>
 
-<!-- Pantalla de inicio de sesión (RF-01). Controlador: aulaall.controlador.LoginControlador -->
 <StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
            fx:controller="aulaall.controlador.LoginControlador"
            styleClass="raiz">
@@ -37,7 +36,6 @@
         </Label>
         <PasswordField fx:id="txtPassword" promptText="Mínimo 8 caracteres" styleClass="campo" maxWidth="Infinity"/>
 
-        <!-- Mensaje de error dinámico (caso de fallo de RF-01) -->
         <Label fx:id="lblMensaje" styleClass="mensaje-error" wrapText="true" visible="false" managed="false"/>
 
         <Button fx:id="btnIngresar" text="Ingresar" onAction="#handleLogin" defaultButton="true"

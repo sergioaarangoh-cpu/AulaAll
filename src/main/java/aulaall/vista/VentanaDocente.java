@@ -25,11 +25,10 @@ import java.sql.SQLException;
 import java.util.List;
 
 /**
- * Pantalla principal del docente ("Mis materiales"): lista su material con las acciones
- * de editar (RF-13) y eliminar (RF-14), y el botón para subir material nuevo (RF-11).
- * <p>
- * Con la casilla "Ver material de otros docentes" se muestra todo el catálogo; si intenta
- * editar o eliminar un material ajeno, el sistema no lo permite.
+ * Pantalla principal del docente (mis materiales)
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.0
  */
 public class VentanaDocente {
 
@@ -144,7 +143,6 @@ public class VentanaDocente {
         }
     }
 
-    /** RF-13: sólo se puede editar el material propio. */
     private void editarMaterial(Material material) {
         if (material == null) {
             return;
@@ -156,7 +154,6 @@ public class VentanaDocente {
         AulaAllApp.mostrarFormularioMaterial(material);
     }
 
-    /** RF-14: confirma antes de eliminar; con "No" el material queda igual. */
     private void eliminarMaterial(Material material) {
         if (material == null) {
             return;

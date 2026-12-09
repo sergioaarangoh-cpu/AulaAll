@@ -9,8 +9,10 @@ import java.io.IOException;
 import java.net.URL;
 
 /**
- * Pantalla de inicio de sesión (RF-01). La interfaz está en {@code templates/login-view.fxml}
- * y su lógica en {@link aulaall.controlador.LoginControlador}.
+ * Pantalla de inicio de sesión (RF-01
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.0
  */
 public class VentanaLogin {
 

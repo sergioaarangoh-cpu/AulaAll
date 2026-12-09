@@ -17,17 +17,18 @@ import java.util.Set;
 
 /**
  * Guardado y consulta de favoritos del estudiante (RF-08).
- * Cada cambio se escribe de inmediato en la base de datos para no perderlo
- * si la aplicación se cierra de forma inesperada (RNF-05).
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.0
  */
 public class FavoritoDAO {
 
     /**
      * Guarda un material en favoritos.
      *
-     * @param idUsuario  estudiante
+     * @param idUsuario estudiante
      * @param idMaterial material
-     * @return {@code true} si se guardó; {@code false} si ya estaba en favoritos (no se duplica)
+     * @return true si se guardó
      * @throws SQLException si falla la inserción
      */
     public boolean agregar(int idUsuario, int idMaterial) throws SQLException {
@@ -42,7 +43,6 @@ public class FavoritoDAO {
             ps.executeUpdate();
             return true;
         } catch (SQLIntegrityConstraintViolationException duplicado) {
-            // La llave compuesta impide el duplicado aunque se intente dos veces a la vez.
             return false;
         }
     }
@@ -50,9 +50,9 @@ public class FavoritoDAO {
     /**
      * Quita un material de favoritos.
      *
-     * @param idUsuario  estudiante
+     * @param idUsuario estudiante
      * @param idMaterial material
-     * @return {@code true} si se quitó
+     * @return true si se quitó
      * @throws SQLException si falla el borrado
      */
     public boolean eliminar(int idUsuario, int idMaterial) throws SQLException {
@@ -68,9 +68,9 @@ public class FavoritoDAO {
     /**
      * Indica si un material ya está en los favoritos del estudiante.
      *
-     * @param idUsuario  estudiante
+     * @param idUsuario estudiante
      * @param idMaterial material
-     * @return {@code true} si ya está guardado
+     * @return true si ya está guardado
      * @throws SQLException si falla la consulta
      */
     public boolean existe(int idUsuario, int idMaterial) throws SQLException {

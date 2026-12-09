@@ -7,8 +7,10 @@ import java.util.Locale;
 import java.util.regex.Pattern;
 
 /**
- * Validaciones de datos de entrada. Cada método devuelve el mensaje de error que
- * se le muestra al usuario, o {@code null} si el dato es válido.
+ * Validaciones de datos de entrada.
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.0
  */
 public final class Validador {
 
@@ -18,7 +20,7 @@ public final class Validador {
     public static final int LONGITUD_MAXIMA_TITULO = 150;
     /** Extensiones de archivo permitidas al subir material (RF-11). */
     public static final String[] EXTENSIONES_PERMITIDAS = {".txt", ".md"};
-    /** Tamaño máximo de archivo: 60 KB, cabe en la columna TEXT de MySQL (RF-11). */
+    /** Tamaño máximo de archivo. */
     public static final long TAMANIO_MAXIMO_ARCHIVO_BYTES = 60L * 1024;
     /** Palabras por minuto usadas para estimar el tiempo de lectura. */
     public static final int PALABRAS_POR_MINUTO = 200;
@@ -33,7 +35,7 @@ public final class Validador {
      * Valida que el correo sea institucional de la UAM (termina en autonoma.edu.co).
      *
      * @param correo correo escrito
-     * @return mensaje de error o {@code null} si es válido
+     * @return mensaje de error o null si es válido
      */
     public static String validarCorreo(String correo) {
         if (correo == null || correo.isBlank()) {
@@ -47,7 +49,7 @@ public final class Validador {
 
     /**
      * @param correo correo a revisar
-     * @return {@code true} si es un correo @autonoma.edu.co
+     * @return true si es un correo @autonoma.edu.co
      */
     public static boolean esCorreoInstitucional(String correo) {
         return correo != null && CORREO_INSTITUCIONAL.matcher(correo.trim().toLowerCase(Locale.ROOT)).matches();
@@ -57,7 +59,7 @@ public final class Validador {
      * Valida la longitud mínima de la contraseña (RNF-02).
      *
      * @param contrasenia contraseña escrita
-     * @return mensaje de error o {@code null} si es válida
+     * @return mensaje de error o null si es válida
      */
     public static String validarContrasenia(String contrasenia) {
         if (contrasenia == null || contrasenia.isEmpty()) {
@@ -73,7 +75,7 @@ public final class Validador {
      * Valida el título de un material.
      *
      * @param titulo título escrito por el docente
-     * @return mensaje de error o {@code null} si es válido
+     * @return mensaje de error o null si es válido
      */
     public static String validarTitulo(String titulo) {
         if (titulo == null || titulo.isBlank()) {
@@ -87,10 +89,9 @@ public final class Validador {
 
     /**
      * Valida el formato y el tamaño del archivo de material (RF-11).
-     * Si falla por tamaño, el mensaje incluye el tamaño límite permitido.
      *
      * @param archivo archivo elegido
-     * @return mensaje de error o {@code null} si es válido
+     * @return mensaje de error o null si es válido
      */
     public static String validarArchivoMaterial(File archivo) {
         if (archivo == null) {
@@ -115,7 +116,7 @@ public final class Validador {
 
     /**
      * @param nombreArchivo nombre del archivo
-     * @return {@code true} si su extensión está en {@link #EXTENSIONES_PERMITIDAS}
+     * @return true si su extensión está en EXTENSIONES_PERMITIDAS
      */
     public static boolean tieneExtensionPermitida(String nombreArchivo) {
         if (nombreArchivo == null) {
@@ -134,18 +135,17 @@ public final class Validador {
      * Indica si un tamaño de letra está dentro de los límites permitidos (RF-06, RNF-03).
      *
      * @param tamanio tamaño en píxeles
-     * @return {@code true} si está entre el mínimo y el máximo
+     * @return true si está entre el mínimo y el máximo
      */
     public static boolean esTamanioLetraValido(int tamanio) {
         return tamanio >= Usuario.TAMANIO_LETRA_MINIMO && tamanio <= Usuario.TAMANIO_LETRA_MAXIMO;
     }
 
     /**
-     * Indica si el sistema operativo es compatible: Windows 10 u 11 (RNF-04).
-     * Algunas versiones de Java reportan Windows 11 como "Windows 10", por eso se aceptan ambos nombres.
+     * Indica si el sistema operativo es compatible.
      *
-     * @param nombreSistema valor de {@code System.getProperty("os.name")}
-     * @return {@code true} si es Windows 10 u 11
+     * @param nombreSistema valor de System.getProperty("os.name")
+     * @return true si es Windows 10 u 11
      */
     public static boolean esSistemaOperativoCompatible(String nombreSistema) {
         if (nombreSistema == null) {
@@ -156,7 +156,7 @@ public final class Validador {
     }
 
     /**
-     * Estima el tiempo de lectura de un texto a {@value #PALABRAS_POR_MINUTO} palabras por minuto.
+     * Estima el tiempo de lectura de un texto a 200 palabras por minuto.
      *
      * @param texto contenido
      * @return minutos estimados, mínimo 1 (la base de datos no permite 0)

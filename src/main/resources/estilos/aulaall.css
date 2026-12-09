@@ -1,10 +1,3 @@
-/*
- * Estilos de AulaAll (sección 10 del documento: Mockups).
- * Azul principal #1D4E89, amarillo de acento #FFC83D, gris claro #F3F4F6,
- * texto #1F2937 y rojo de error #C62828. Cumple contraste WCAG 2.1 AA.
- * Tipografía: Lexend si está instalada o incluida en /fuentes; si no, Segoe UI.
- */
-
 .root {
     -aa-azul: #1D4E89;
     -aa-azul-oscuro: #163C6A;
@@ -28,7 +21,6 @@
     -fx-background-color: -aa-gris;
 }
 
-/* ---------- Encabezado ---------- */
 .encabezado {
     -fx-background-color: -aa-azul;
     -fx-padding: 14 32 14 32;
@@ -107,7 +99,6 @@
     -fx-background-color: rgba(255, 255, 255, 0.12);
 }
 
-/* ---------- Botones ---------- */
 .boton-primario {
     -fx-background-color: -aa-amarillo;
     -fx-text-fill: -aa-texto;
@@ -178,7 +169,6 @@
     -fx-border-color: transparent;
 }
 
-/* ---------- Textos ---------- */
 .titulo-pagina {
     -fx-text-fill: -aa-azul;
     -fx-font-size: 28px;
@@ -225,7 +215,6 @@
     -fx-font-size: 13px;
 }
 
-/* ---------- Campos ---------- */
 .campo, .combo-box.campo {
     -fx-background-color: white;
     -fx-border-color: #9CA3AF;
@@ -245,7 +234,6 @@
     -fx-border-width: 1.5;
 }
 
-/* ---------- Chips de área ---------- */
 .chip {
     -fx-background-color: white;
     -fx-border-color: -aa-borde;
@@ -267,12 +255,10 @@
     -fx-text-fill: white;
 }
 
-/* El combo ya tiene relleno interno: se reduce para que mida igual que un campo de texto. */
 .combo-box.campo {
     -fx-padding: 2 4 2 2;
 }
 
-/* ---------- Pestañas Favoritos / Historial ---------- */
 .pestania {
     -fx-background-color: transparent;
     -fx-text-fill: -aa-texto;
@@ -293,7 +279,6 @@
     -fx-font-weight: bold;
 }
 
-/* ---------- Tarjetas de material ---------- */
 .tarjeta {
     -fx-background-color: white;
     -fx-border-color: #E5E7EB;
@@ -320,7 +305,6 @@
     -fx-background-color: -aa-azul;
 }
 
-/* ---------- Tabla del docente ---------- */
 .tabla {
     -fx-background-color: white;
     -fx-border-color: #E5E7EB;
@@ -369,7 +353,6 @@
     -fx-font-size: 17px;
 }
 
-/* ---------- Formulario ---------- */
 .tarjeta-formulario {
     -fx-background-color: white;
     -fx-border-color: #E5E7EB;
@@ -378,7 +361,6 @@
     -fx-padding: 26;
 }
 
-/* ---------- Modo lectura ---------- */
 .barra-lectura {
     -fx-background-color: white;
     -fx-padding: 10 28 10 28;
@@ -458,7 +440,6 @@
     -fx-background-color: rgba(243, 244, 246, 0.92);
 }
 
-/* ---------- Diálogos ---------- */
 .dialog-pane {
     -fx-background-color: white;
     -fx-font-size: 15px;

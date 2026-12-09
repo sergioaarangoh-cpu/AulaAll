@@ -26,12 +26,15 @@ import java.util.Optional;
 import java.util.function.Consumer;
 
 /**
- * Piezas de interfaz que se repiten en varias pantallas: iconos, encabezados,
- * pie de página y diálogos con el estilo de AulaAll.
+ * Piezas de interfaz que se repiten en varias pantallas
+ * Clase creada CASI EXCLUSIVAMENTE con Claude sonnet 5.5, ahorra el trabajo de la creación de pngs.
+ * Cada string es un trazo SVG, un conjunto de instrucciones para el dibujo de un ícono vectorial.
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 2.1
  */
 public final class Componentes {
 
-    // Iconos (trazos SVG de 24x24 de Material Design, licencia Apache 2.0).
     public static final String ICONO_LIBRO = "M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z";
     public static final String ICONO_CORAZON_LLENO = "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z";
     public static final String ICONO_CORAZON = "M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z";
@@ -53,9 +56,9 @@ public final class Componentes {
     /**
      * Crea un icono vectorial.
      *
-     * @param trazo  trazo SVG de 24x24
+     * @param trazo trazo SVG de 24x24
      * @param tamanio tamaño deseado en píxeles
-     * @return nodo del icono (su color es el -fx-background-color de la clase CSS "icono")
+     * @return nodo del icono
      */
     public static Region icono(String trazo, double tamanio) {
         SVGPath forma = new SVGPath();
@@ -71,7 +74,7 @@ public final class Componentes {
     }
 
     /**
-     * Cambia el color de un icono creado con {@link #icono(String, double)}.
+     * Cambia el color de un icono creado con icono.
      *
      * @param icono icono
      * @param color color CSS (por ejemplo "#1D4E89")
@@ -85,8 +88,8 @@ public final class Componentes {
     /**
      * Crea un botón con icono y texto.
      *
-     * @param texto      texto del botón
-     * @param trazo      icono (puede ser {@code null})
+     * @param texto texto del botón
+     * @param trazo icono (puede ser null)
      * @param claseEstilo clase CSS del botón
      * @return el botón
      */
@@ -114,14 +117,18 @@ public final class Componentes {
         return caja;
     }
 
-    /** @return región que ocupa todo el espacio horizontal libre. */
+    /**
+     * @return región que ocupa todo el espacio horizontal libre
+     */
     public static Region espaciador() {
         Region r = new Region();
         HBox.setHgrow(r, Priority.ALWAYS);
         return r;
     }
 
-    /** @return botón "Cerrar sesión" del encabezado (RF-15). */
+    /**
+     * @return botón "Cerrar sesión" del encabezado (RF-15)
+     */
     public static Button botonCerrarSesion() {
         Button b = boton("Cerrar sesión", ICONO_SALIR, "boton-cerrar-sesion");
         b.setOnAction(e -> AulaAllApp.cerrarSesion());
@@ -129,10 +136,10 @@ public final class Componentes {
     }
 
     /**
-     * Encabezado de las pantallas del estudiante: logo, búsqueda, favoritos, historial y cerrar sesión.
+     * Encabezado de las pantallas del estudiante.
      *
      * @param busquedaInicial texto inicial de la búsqueda
-     * @param alBuscar        acción al escribir en la búsqueda (recibe el texto)
+     * @param alBuscar acción al escribir en la búsqueda (recibe el texto)
      * @return encabezado
      */
     public static HBox encabezadoEstudiante(String busquedaInicial, Consumer<String> alBuscar) {
@@ -143,7 +150,6 @@ public final class Componentes {
         HBox busqueda = new HBox(lupa, campoBusqueda);
         busqueda.getStyleClass().add("busqueda");
 
-        // Se busca mientras se escribe, con una pequeña pausa para no consultar en cada tecla.
         PauseTransition pausa = new PauseTransition(Duration.millis(300));
         pausa.setOnFinished(e -> alBuscar.accept(campoBusqueda.getText()));
         campoBusqueda.textProperty().addListener((obs, a, b) -> pausa.playFromStart());
@@ -163,14 +169,13 @@ public final class Componentes {
     }
 
     /**
-     * Tarjeta de un material como en los mockups: área, acción superior (corazón o "Quitar de favoritos"),
-     * título, tiempo de lectura, línea extra opcional y botón para leer.
+     * Tarjeta de un material como en los mockups.
      *
-     * @param material        material a mostrar
-     * @param accionSuperior  nodo de la esquina superior derecha (puede ser {@code null})
-     * @param lineaExtra      texto adicional, por ejemplo "Leído hoy · 10:30" (puede ser {@code null})
-     * @param destacada       si es {@code true}, el botón es amarillo y dice "Estudiar ahora"
-     * @param alLeer          acción del botón de lectura
+     * @param material material a mostrar
+     * @param accionSuperior nodo de la esquina superior derecha (puede ser null)
+     * @param lineaExtra texto adicional, por ejemplo "Leído hoy · 10:30" (puede ser null)
+     * @param destacada si es true, el botón es amarillo y dice "Estudiar ahora"
+     * @param alLeer acción del botón de lectura
      * @return tarjeta
      */
     public static VBox tarjetaMaterial(Material material, Node accionSuperior, String lineaExtra,
@@ -234,7 +239,7 @@ public final class Componentes {
     /**
      * Cambia el icono del botón de corazón.
      *
-     * @param boton botón creado con {@link #botonCorazon(boolean)}
+     * @param boton botón creado con botonCorazon(boolean)
      * @param lleno si el material está en favoritos
      */
     public static void actualizarCorazon(Button boton, boolean lleno) {
@@ -299,8 +304,8 @@ public final class Componentes {
     /**
      * Muestra u oculta una etiqueta de error.
      *
-     * @param etiqueta etiqueta creada con {@link #etiquetaError()}
-     * @param mensaje  mensaje, o {@code null} para ocultarla
+     * @param etiqueta etiqueta creada con etiquetaError()
+     * @param mensaje mensaje, o null para ocultarla
      */
     public static void mostrarErrorCampo(Label etiqueta, String mensaje) {
         boolean visible = mensaje != null;
@@ -308,10 +313,6 @@ public final class Componentes {
         etiqueta.setVisible(visible);
         etiqueta.setManaged(visible);
     }
-
-    // ------------------------------------------------------------------
-    // Diálogos
-    // ------------------------------------------------------------------
 
     /**
      * Aplica la hoja de estilos de AulaAll y la ventana dueña a un diálogo.
@@ -336,7 +337,7 @@ public final class Componentes {
     /**
      * Muestra un mensaje de error.
      *
-     * @param titulo  título
+     * @param titulo título
      * @param mensaje mensaje
      */
     public static void mostrarError(String titulo, String mensaje) {
@@ -346,7 +347,7 @@ public final class Componentes {
     /**
      * Muestra un aviso.
      *
-     * @param titulo  título
+     * @param titulo título
      * @param mensaje mensaje
      */
     public static void mostrarAviso(String titulo, String mensaje) {
@@ -356,7 +357,7 @@ public final class Componentes {
     /**
      * Muestra un mensaje informativo.
      *
-     * @param titulo  título
+     * @param titulo título
      * @param mensaje mensaje
      */
     public static void mostrarInformacion(String titulo, String mensaje) {
@@ -366,11 +367,11 @@ public final class Componentes {
     /**
      * Pide confirmación con dos botones.
      *
-     * @param titulo  título
+     * @param titulo título
      * @param mensaje pregunta
      * @param textoSi texto del botón afirmativo
      * @param textoNo texto del botón negativo
-     * @return {@code true} si el usuario eligió el botón afirmativo
+     * @return true si el usuario eligió el botón afirmativo
      */
     public static boolean confirmar(String titulo, String mensaje, String textoSi, String textoNo) {
         ButtonType si = new ButtonType(textoSi, ButtonBar.ButtonData.OK_DONE);
@@ -381,7 +382,6 @@ public final class Componentes {
         prepararDialogo(alerta);
         ((Button) alerta.getDialogPane().lookupButton(si)).getStyleClass().add("boton-primario");
         ((Button) alerta.getDialogPane().lookupButton(no)).getStyleClass().add("boton-secundario");
-        // Por seguridad, el botón por defecto (Enter) es el negativo.
         ((Button) alerta.getDialogPane().lookupButton(si)).setDefaultButton(false);
         ((Button) alerta.getDialogPane().lookupButton(no)).setDefaultButton(true);
         Optional<ButtonType> r = alerta.showAndWait();
@@ -391,11 +391,11 @@ public final class Componentes {
     /**
      * Pide confirmación mostrando un contenido personalizado.
      *
-     * @param titulo    título (pregunta)
+     * @param titulo título (pregunta)
      * @param contenido nodo con el detalle
-     * @param textoSi   texto del botón afirmativo
-     * @param textoNo   texto del botón negativo
-     * @return {@code true} si el usuario eligió el botón afirmativo
+     * @param textoSi texto del botón afirmativo
+     * @param textoNo texto del botón negativo
+     * @return true si el usuario eligió el botón afirmativo
      */
     public static boolean confirmar(String titulo, Node contenido, String textoSi, String textoNo) {
         ButtonType si = new ButtonType(textoSi, ButtonBar.ButtonData.OK_DONE);

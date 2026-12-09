@@ -24,9 +24,10 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Pantalla principal del estudiante: catálogo de material (RF-03), filtro por área (RF-02),
- * búsqueda (RF-04) y botón de favoritos (RF-08). Desde aquí cualquier material está a un clic
- * de abrirse en modo lectura (RNF-03).
+ * Pantalla principal del estudiante
+ *
+ * @author Sergio Arango y Juan Echeverri
+ * @version 1.0
  */
 public class VentanaCatalogo {
 
@@ -107,7 +108,6 @@ public class VentanaCatalogo {
         } catch (SQLException e) {
             Componentes.mostrarError("Error", "No se pudieron cargar las áreas.");
         }
-        // Siempre debe haber un área seleccionada (o "Todas").
         grupo.selectedToggleProperty().addListener((obs, anterior, nueva) -> {
             if (nueva == null) {
                 anterior.setSelected(true);
@@ -134,7 +134,6 @@ public class VentanaCatalogo {
         return chip;
     }
 
-    /** Vuelve a consultar el catálogo con la búsqueda y el área actuales. */
     private void refrescar() {
         if (tarjetas == null) {
             return;
@@ -171,10 +170,6 @@ public class VentanaCatalogo {
                         () -> AulaAllApp.mostrarCatalogo(busquedaActual)));
     }
 
-    /**
-     * Guarda el material en favoritos (RF-08). Si ya estaba guardado, avisa que no se duplica
-     * y ofrece quitarlo.
-     */
     private void alternarFavorito(Material material, Button corazon) {
         try {
             if (favoritos.guardar(material.getIdMaterial())) {
